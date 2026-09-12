@@ -7,6 +7,8 @@
   document.querySelectorAll('[data-face-reveal]').forEach((surface) => {
     const alternate = surface.querySelector('.face-reveal__alternate');
     if (!alternate) return;
+    const alternateImage = alternate.matches('img') ? alternate : alternate.querySelector('img');
+    if (!alternateImage) return;
     let hovering = false, pinned = false, frame = 0, previousTime = 0;
     let radius = 0, targetRadius = 0, x = 0, y = 0, targetX = 0, targetY = 0;
     let press = null, ignoreClick = false;
@@ -100,7 +102,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
     motion.addEventListener('change', () => { reset(); update(); });
     function ready() {
-      if (!alternate.naturalWidth) return unavailable();
+      if (!alternateImage.naturalWidth) return unavailable();
       surface.disabled = false;
       surface.classList.remove('is-unavailable');
       update();
@@ -108,8 +110,8 @@
     function unavailable() {
       reset(); surface.disabled = true; surface.classList.add('is-unavailable');
     }
-    alternate.addEventListener('load', ready);
-    alternate.addEventListener('error', unavailable);
-    if (alternate.complete) ready();
+    alternateImage.addEventListener('load', ready);
+    alternateImage.addEventListener('error', unavailable);
+    if (alternateImage.complete) ready();
   });
 })();

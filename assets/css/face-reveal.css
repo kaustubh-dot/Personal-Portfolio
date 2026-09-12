@@ -26,6 +26,12 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+/* Crop two aligned portraits from one downloaded sheet. Keep the reveal mask
+   on the frame so pointer coordinates remain local to the visible portrait. */
+.face-reveal__frame { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; overflow: hidden; background: var(--paper, #fbfaf5); pointer-events: none; }
+.face-reveal__sheet { position: absolute; top: -5.5556%; width: 273.3333%; max-width: none; height: auto; filter: contrast(1.17) brightness(1.06); mix-blend-mode: multiply; }
+.face-reveal__sheet--masked { left: -144.6667%; }
+.face-reveal__sheet--unmasked { left: -25%; }
 .face-reveal__alternate { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
 .face-reveal.is-active .face-reveal__alternate { opacity: 1; }
 .face-reveal--masked .face-reveal__alternate {
@@ -44,6 +50,7 @@
 .about-portrait figcaption { display: block; margin-top: 0; padding: 14px 10px 12px; text-align: center; color: var(--ink); background: var(--paper); font-family: 'Patrick Hand', cursive; font-size: 20px; line-height: 1.4; }
 .about-portrait figcaption span { padding: 0; border: 0; background: none; }
 .face-demo-label { display: block; margin-top: 5px; font-family: 'Archivo', sans-serif; color: var(--ink-soft); font-size: 11px; }
+.face-demo-label a { text-decoration: underline; text-underline-offset: 3px; }
 .face-hint-touch { display: none; }
 @media (hover: none) {
   .face-hint-desktop { display: none; }

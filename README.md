@@ -26,4 +26,4 @@ The site supports reduced motion. The loader and logo cameo work independently o
 
 ## Face reveal experiment
 
-`codex/face-hover-experiment` branches from `all-changes`. The Behind the mask section shows masked Spider-Man; hover to reveal the demo face, or tap/click to toggle. The images can be replaced with aligned portraits. See [component usage and validation](docs/face-reveal.md).
+`codex/face-hover-experiment` branches from `all-changes`. The Behind the mask section shows a realistic Spider-Man render; hover to reveal Peter Parker, or tap/click to toggle. The sourced demo has an image credit; it can be replaced with aligned portraits. See [component usage and validation](docs/face-reveal.md).
