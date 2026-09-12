@@ -1,0 +1,57 @@
+/* Reusable interaction. Both images must share their crop and dimensions. */
+.face-reveal {
+  --reveal-x: 50%;
+  --reveal-y: 42%;
+  --reveal-radius: 0px;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 42% 42% 12px 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper, #fbfaf5);
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.face-reveal:focus-visible { outline: 3px solid var(--blue, #2342d6); outline-offset: 8px; }
+.face-reveal:disabled { cursor: default; }
+.face-reveal__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.face-reveal__alternate { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
+.face-reveal.is-active .face-reveal__alternate { opacity: 1; }
+.face-reveal--masked .face-reveal__alternate {
+  -webkit-mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 0, #000 calc(var(--reveal-radius) * .65), transparent var(--reveal-radius));
+  mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 0, #000 calc(var(--reveal-radius) * .65), transparent var(--reveal-radius));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.face-reveal.is-pinned .face-reveal__alternate,
+.face-reveal.is-reduced-motion .face-reveal__alternate { -webkit-mask-image: none; mask-image: none; }
+.face-reveal.is-unavailable .face-reveal__alternate { display: none; }
+
+/* Portfolio placement: the portrait sits below the Behind the mask heading. */
+.about-portrait { width: min(100%, 340px); margin-top: 32px; }
+.about-portrait .face-reveal { border-bottom: 3px solid var(--ink); }
+.about-portrait figcaption { display: block; margin-top: 0; padding: 14px 10px 12px; text-align: center; color: var(--ink); background: var(--paper); font-family: 'Patrick Hand', cursive; font-size: 20px; line-height: 1.4; }
+.about-portrait figcaption span { padding: 0; border: 0; background: none; }
+.face-demo-label { display: block; margin-top: 5px; font-family: 'Archivo', sans-serif; color: var(--ink-soft); font-size: 11px; }
+.face-hint-touch { display: none; }
+@media (hover: none) {
+  .face-hint-desktop { display: none; }
+  .face-hint-touch { display: inline; }
+}
+@media (max-width: 760px) {
+  .about-portrait { width: min(100%, 320px); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-reveal__alternate { -webkit-mask-image: none; mask-image: none; }
+}
