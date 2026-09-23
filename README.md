@@ -23,3 +23,7 @@ Run npm run build to generate public/ with the homepage, project pages, assets, 
 Replace placeholder copy and media in the corresponding HTML pages when real project details are available. Keep image dimensions accurate to avoid layout shifts.
 
 The site supports reduced motion. The loader and logo cameo work independently of the animation CDNs; page content remains available without JavaScript.
+
+## Face reveal experiment
+
+`codex/face-hover-experiment` branches from `all-changes`. The Behind the mask section shows a realistic Spider-Man render; hover to reveal Peter Parker, or tap/click to toggle. The sourced demo has an image credit; it can be replaced with aligned portraits. See [component usage and validation](docs/face-reveal.md).

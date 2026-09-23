@@ -1,0 +1,69 @@
+/* Reusable interaction. Both images must share their crop and dimensions. */
+.face-reveal {
+  --reveal-x: 50%;
+  --reveal-y: 42%;
+  --reveal-radius: 0px;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 42% 42% 12px 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper, #fbfaf5);
+  cursor: crosshair;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.face-reveal:focus-visible { outline: 3px solid var(--blue, #2342d6); outline-offset: 8px; }
+.face-reveal:disabled { cursor: default; }
+.face-reveal__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* The approved 700px crop stays unfiltered and uncropped. Only the existing
+   demo face is fitted inside the illustrated head; the suit stays in place. */
+.face-reveal__frame { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--paper, #fbfaf5); pointer-events: none; }
+.face-reveal--comic { border-radius: 0; background: transparent; }
+.face-reveal--comic .face-reveal__frame { background: transparent; }
+.face-reveal__art {
+  pointer-events: auto;
+  position: relative;
+  display: block;
+  width: 100%;
+  -webkit-mask-image: url('../images/spiderman-comic-silhouette.svg');
+  mask-image: url('../images/spiderman-comic-silhouette.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.face-reveal__alternate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+.face-reveal.is-active .face-reveal__alternate { opacity: 1; }
+.face-reveal.is-unavailable .face-reveal__alternate { display: none; }
+.face-reveal [data-face-source] { display: none; }
+.face-pointer-active .cursor-ring { opacity: 0; }
+
+/* Portfolio placement: the portrait sits below the Behind the mask heading. */
+.about { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); }
+.about-label, .about-copy { min-width: 0; }
+.about-portrait { width: min(100%, 560px); margin-top: 32px; }
+@media (max-width: 920px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { width: min(100%, 560px); margin-inline: auto; }
+}
