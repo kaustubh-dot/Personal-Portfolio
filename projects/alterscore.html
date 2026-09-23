@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="The AlterScore story: from an ML credit-score model to a deterministic financial-readiness assessment.">
+  <title>AlterScore: The Scoring Pivot — Kaustubh Upadhya</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Caveat+Brush&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/alterscore-tokens.css">
+  <link rel="stylesheet" href="assets/alterscore.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to the story</a>
+  <header class="story-header">
+    <a class="back-link" href="../index.html#side-quests"><span aria-hidden="true">↖</span> Side quests</a>
+    <span class="site-signature">KAUSTUBH / PROJECT NOTES</span>
+    <a class="header-link" href="https://github.com/kaustubh-dot/AlterScore" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="story">
+    <section class="story-hero" aria-labelledby="story-title">
+      <div class="hero-copy">
+        <p class="chapter-kicker">ALTERSCORE / THE PROJECT FILE</p>
+        <h1 id="story-title">The score<br><span>changed course.</span></h1>
+        <p class="hero-intro">AlterScore started as an ML credit-score model. We rebuilt it as a financial-readiness assessment, with rules people can actually follow.</p>
+        <a class="jump-link" href="#the-pivot">See what changed <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-print" aria-hidden="true">
+        <div class="print-top"><span>ALTERSCORE / REVISION RECORD</span><span>01 → 02</span></div>
+        <div class="print-before"><small>RETIRED QUESTION</small><strong>Can we predict<br>the person?</strong><span>?</span></div>
+        <div class="print-after"><small>BETTER QUESTION</small><strong>Can we explain<br>the decision?</strong><span>✓</span></div>
+        <div class="print-bottom">CHANGE LOG / A DIFFERENT CLAIM, A DIFFERENT SCORER</div>
+      </div>
+    </section>
+
+    <section class="pivot-section" id="the-pivot" aria-labelledby="pivot-title">
+      <div class="section-heading">
+        <h2 id="pivot-title">What was the model<br><em>really learning?</em></h2>
+        <p>Switch between the two versions.</p>
+      </div>
+
+      <fieldset class="chapter-switch">
+        <legend>Explore the AlterScore scoring journey</legend>
+        <input id="chapter-model" type="radio" name="alter-chapter">
+        <label for="chapter-model"><span>01</span> The model</label>
+        <input id="chapter-rules" type="radio" name="alter-chapter" checked>
+        <label for="chapter-rules"><span>02</span> The rebuild</label>
+
+        <div class="chapter-panels">
+          <article class="chapter chapter--model" aria-labelledby="model-title">
+            <div class="diagram diagram--model" aria-hidden="true">
+              <span class="diagram-corner">VERSION 01 / ARCHIVED</span>
+              <div class="input-stack"><span>QUESTIONS</span><span>BEHAVIOR</span><span>TEXT</span></div>
+              <span class="diagram-arrow">→</span>
+              <div class="model-machine">ML<span>MODEL</span></div>
+              <span class="diagram-arrow">→</span>
+              <div class="model-score">SCORE<span>?</span></div>
+              <div class="model-stamp">SYNTHETIC LABELS</div>
+            </div>
+            <div class="chapter-copy">
+              <span class="chapter-tag">THEN / PREDICTION</span>
+              <h3 id="model-title">A convincing number. A shaky claim.</h3>
+              <p>The early model used assessment answers, behavior signals and text to predict a credit score. It trained on synthetic labels. Its test results showed how well it learned those generated labels, not whether someone would repay a loan.</p>
+            </div>
+          </article>
+
+          <article class="chapter chapter--rules" aria-labelledby="rules-title">
+            <div class="diagram diagram--rules" aria-hidden="true">
+              <span class="diagram-corner">VERSION 02 / LIVE</span>
+              <div class="decision-path"><span>PAY A BILL</span><span>PROTECT SAVINGS</span><span>HANDLE A COST</span></div>
+              <div class="path-line"></div>
+              <div class="index-ticket"><small>FINANCIAL DECISION INDEX</small><strong>0–100</strong><span>WITH THE REASONS</span></div>
+            </div>
+            <div class="chapter-copy">
+              <span class="chapter-tag">NOW / READINESS</span>
+              <h3 id="rules-title">A score that can show its work.</h3>
+              <p>Now people work through practical money decisions. Each choice changes the next situation. A fixed rubric gives a 0–100 Financial Decision Index and shows how the result was formed. It is for learning, not lending.</p>
+            </div>
+          </article>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="product-section" aria-labelledby="product-title">
+      <div class="product-copy">
+        <h2 id="product-title">The result<br><em>has receipts.</em></h2>
+        <p>The quick trial replays five connected decisions. The full assessment returns a signed result with the scoring steps behind it.</p>
+        <div class="product-links">
+          <a class="primary-link" href="https://alterscore.vercel.app/" target="_blank" rel="noopener noreferrer">Try AlterScore <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/kaustubh-dot/AlterScore" target="_blank" rel="noopener noreferrer">Explore the code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="product-shot">
+        <div class="shot-topline"><span>SCREEN / QUICK TRIAL RESULT</span><span>REAL PRODUCT</span></div>
+        <img src="assets/alterscore-trial-result.png" width="1276" height="899" alt="AlterScore quick trial result showing a readiness index and separate obligation, liquidity, cost, and plan scores" loading="lazy">
+        <figcaption>The quick trial is illustrative and unsigned. The full assessment uses the server scorer.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="story-footer"><a href="../index.html#side-quests">↖ Back to Side Quests</a><span>KAUSTUBH UPADHYA / ALTER SCORE</span></footer>
+</body>
+</html>

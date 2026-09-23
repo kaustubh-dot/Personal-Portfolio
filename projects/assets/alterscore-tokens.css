@@ -1,0 +1,17 @@
+/* AlterScore project file: warm paper, carbon ink, revision red. */
+:root {
+  --color-paper: oklch(95% 0.013 75);
+  --color-paper-2: oklch(91% 0.016 75);
+  --color-paper-3: oklch(86% 0.018 75);
+  --color-ink: oklch(21% 0.015 60);
+  --color-ink-soft: oklch(30% 0.014 60);
+  --color-muted: oklch(43% 0.013 60);
+  --color-rule: oklch(72% 0.018 75);
+  --color-accent: oklch(46% 0.15 34);
+  --color-accent-ink: oklch(96% 0.012 75);
+  --color-focus: oklch(70% 0.17 34);
+  --font-display: 'Caveat Brush', 'Segoe Print', cursive;
+  --font-body: 'Archivo', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --page-gutter: clamp(22px, 5vw, 84px);
+}

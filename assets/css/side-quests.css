@@ -21,6 +21,15 @@
 .quest-takeaway > span { font-size: 12px; font-weight: 600; }
 .quest-takeaway p { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
 .quest-placeholder { display: block; margin-top: 22px; font: 9px/1.6 var(--mono); color: var(--ink-soft); }
+.quest-card-link { display: block; color: inherit; text-decoration: none; }
+.quest-entry--alterscore .quest-sheet { transition: transform .3s ease, box-shadow .3s ease; }
+.quest-entry--alterscore .quest-card-link:hover .quest-sheet,
+.quest-entry--alterscore .quest-card-link:focus-visible .quest-sheet { transform: translateY(-7px) rotate(1deg); box-shadow: 9px 12px 0 var(--ink); }
+.quest-entry--alterscore .quest-card-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 8px; }
+.quest-card-cta { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; color: var(--blue); font: 600 12px/1.4 var(--mono); text-transform: uppercase; }
+.quest-card-cta span { font-size: 22px; line-height: 1; transition: transform .3s ease; }
+.quest-card-link:hover .quest-card-cta span,
+.quest-card-link:focus-visible .quest-card-cta span { transform: translate(3px, -3px); }
 .quest-footnote { display: table; max-width: 100%; margin-top: 38px; padding: 9px 12px; background: var(--paper); border: 1px solid var(--ink); font-size: 12px; }
 @media (min-width: 1700px) {
   .quest-grid { max-width: 1550px; margin-inline: auto; }
@@ -39,4 +48,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .quest-sheet { transform: none; }
+  .quest-entry--alterscore .quest-sheet, .quest-card-cta span { transition: none; }
 }
