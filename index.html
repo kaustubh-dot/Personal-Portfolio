@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/side-quests.css">
   <link rel="stylesheet" href="assets/css/home-interactions.css">
-  <link rel="stylesheet" href="assets/css/face-reveal.css">
+  <link rel="stylesheet" href="assets/css/face-reveal.css?v=opaque-liquid">
   <script src="assets/js/boot.js?v=loader-simple" defer></script>
   <script src="assets/js/spider-logo.js" defer></script>
-  <script src="assets/js/face-reveal.js" defer></script>
+  <script src="assets/js/face-reveal.js?v=opaque-liquid" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -171,19 +171,14 @@
           <span class="eyebrow">03 / A BIT ABOUT ME</span>
           <span class="about-mark" aria-hidden="true">Behind<br> the mask<span>.</span></span>
           <figure class="about-portrait">
-            <button class="face-reveal" type="button" data-face-reveal disabled aria-label="Reveal Peter Parker behind Spider-Man's mask" aria-pressed="false" aria-describedby="face-hint">
-              <span class="face-reveal__frame">
-                <img class="face-reveal__image face-reveal__sheet face-reveal__sheet--masked" src="assets/images/spiderman-portrait-pair.jpg" width="820" height="976" alt="Spider-Man in a realistic red and black suit" loading="lazy" draggable="false">
+            <button class="face-reveal face-reveal--comic" type="button" data-face-reveal data-face-geometry="assets/images/spiderman-face-map.json" disabled aria-label="Reveal the Peter Parker demo face behind Spider-Man's mask" aria-pressed="false" aria-description="Move over the face to reveal it. Click or tap to toggle. Press Escape to reset.">
+              <span class="face-reveal__art">
+                <span class="face-reveal__frame">
+                  <img class="face-reveal__image" src="assets/images/spiderman-comic-chest.png" width="700" height="700" alt="Spider-Man comic illustration in a red and blue suit, cropped through the chest emblem" loading="lazy" draggable="false">
+                </span>
               </span>
-              <span class="face-reveal__frame face-reveal__alternate" aria-hidden="true">
-                <img class="face-reveal__image face-reveal__sheet face-reveal__sheet--unmasked" src="assets/images/spiderman-portrait-pair.jpg" width="820" height="976" alt="" loading="lazy" draggable="false">
-              </span>
+              <img data-face-source src="assets/images/spiderman-portrait-pair.jpg" width="820" height="976" alt="" hidden>
             </button>
-            <figcaption id="face-hint">
-              <span class="face-hint-desktop">Hover to unmask. Click to keep.</span>
-              <span class="face-hint-touch">Tap to unmask. Tap again to reset.</span>
-              <span class="face-demo-label">Spider-Man / Peter Parker &middot; <a href="https://favpng.com/png_view/spider-woman-spider-man-homecoming-film-series-youtube-costume-suit-png/H3x7qnpE" target="_blank" rel="noopener">Image source</a></span>
-            </figcaption>
           </figure>
         </div>
         <div class="about-copy"><h2 id="about-title" class="flip3d">Hi, I’m Kaustubh.</h2><div class="about-columns"><p class="reveal">I’m Kaustubh, an AI &amp; Data Science student based in Hyderabad. I’m interested in what happens when a model becomes part of a product: the data, the interface, and the decisions it helps someone make.</p><p class="reveal">Lately, that has meant working with explainable ML, exploring agent workflows, and thinking about how to evaluate both. I like getting into the implementation and finding out where the idea holds up.</p></div><a class="text-link hoverable reveal" href="assets/docs/Kaustubh_Upadhya_Resume.pdf" download>Download my résumé <span aria-hidden="true">↓</span></a></div>

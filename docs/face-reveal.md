@@ -2,63 +2,46 @@
 
 Branch: `codex/face-hover-experiment`, based on `all-changes` at `637b9ab`.
 
-The Behind the mask section starts with a realistic masked Spider-Man render. Moving a mouse or pen over it reveals Peter Parker through a soft circular mask. Click to keep the face visible; click again to restore the mask. On touch devices, tap to toggle. Enter and Space toggle the focused button; Escape or moving keyboard focus away restores the mask. Vertical swipes still scroll the page.
+The Behind the mask section shows the approved comic Spider-Man illustration at up to 560 CSS pixels wide. Its checkerboard background is hidden by an independent SVG silhouette, exposing the existing page background. The visible caption and source/demo text have been removed at the user's request.
 
-## What was extracted
+## Interaction
 
-Both references inspired the interaction, with an independent implementation here:
+Mouse or pen movement over the measured head contour reveals the temporary Peter Parker face through a connected liquid trail. The leading area is roughly a quarter of the head width; recent drops form a tail that dissipates over 900 ms. Each drop has its own lifetime and eases to zero size; moving away or re-entering elsewhere leaves earlier drops intact. An opened leading area finishes receding independently when movement resumes. A fixed pool of 96 drops bounds the work, with slots reserved for outgoing leading areas; rapid input cannot evict a visible drop. An SVG blur merges those points into a continuous liquid edge. A final discrete alpha threshold keeps the revealed pixels fully opaque, preventing the mask and web lines underneath from blending into the photograph during movement. The filter outputs white RGB so alpha and luminance compositing agree. The filter is bounded to the head region.
 
-- [Spydyy portfolio](https://spydyy-portfolio.vercel.app/): two image layers with a cursor-following radial CSS mask, animated with GSAP.
-- [Lando Norris](https://landonorris.com/): a more elaborate WebGL scene with head/helmet assets and shader-driven cursor/noise reveal.
+Pausing starts opening the whole face after 420 ms. Click or tap to pin the full face; click or tap again to restore the mask. Enter and Space toggle, Escape resets, and blur, resize, page hiding or leaving the viewport resets the effect. Vertical touch swipes scroll without pinning. Reduced motion uses an immediate face reveal without a moving trail. Rendering stops once the effect settles.
 
-This experiment reproduces the two-layer reveal, not Lando's full 3D rendering or fluid shader. It uses CSS masks and a small, dependency-free JavaScript controller. No reference site's code, portraits, or models are shipped.
+Pointer positions use the SVG screen transform's inverse, so head tracking accounts for scaled or rotated ancestors. Hovering the torso does not activate the face. A matching SVG clip path limits pointer hit testing to the visible illustration, so clicks in its transparent margins reach the page and produce the usual comic bursts. The large global cursor ring is hidden while tracking the head; the pointer dot remains.
+
+## Face alignment
+
+The original photograph and illustrated mask have different silhouettes. Simply overlaying the smaller photograph left red mask wedges along the cheeks and temples. `spiderman-face-map.json` maps the temporary photographic head into the measured illustration contour, including the lower jaw. The browser aligns it once in a canvas, then uses that texture inside the same SVG contour for all reveal states. The original illustration is never warped or recolored.
+
+The alternate remains an upscaled photographic demo with limited source resolution. A matching illustrated unmasked portrait or the user's own approved portrait can replace it later.
 
 ## Files
 
-- `assets/js/face-reveal.js`: input handling and mask animation; works independently of Three.js and GSAP.
-- `assets/css/face-reveal.css`: reusable `.face-reveal` styles followed by portfolio-specific placement.
-- `assets/images/spiderman-portrait-pair.jpg`: the live masked/unmasked render sheet.
-- `assets/images/face-masked.svg` and `face-normal.svg`: original vector examples, no longer shown on the page.
-- `index.html`: Behind the mask section integration.
+- `assets/js/face-reveal.js`: alignment, contour hit testing, bounded SVG trail and input handling. No GSAP or Three.js dependency.
+- `assets/css/face-reveal.css`: transparent illustration placement and responsive layout.
+- `assets/images/spiderman-comic-chest.png`: approved 700 × 700 crop, byte-identical to the preview.
+- `assets/images/spiderman-comic-silhouette.svg`: transparent outer silhouette of the illustration.
+- `assets/images/spiderman-face-map.json`: head contour and scanline correspondence to the demo photograph.
+- `assets/images/spiderman-portrait-pair.jpg`: original temporary Peter Parker source sheet.
+- `index.html`: the Behind the mask component.
 
-## Use your own portraits
+## Provenance and quality
 
-For two separate portrait files, replace the two `.face-reveal__frame` wrappers in `index.html` with the simple image markup below. The first image is the default; `.face-reveal__alternate` is revealed on interaction. The controller supports both this simple structure and the live cropped-image wrappers. Use two images with the same dimensions, head position, crop, background, and lighting. Update the width/height attributes to match the real images, the button's accessible label, and the demo caption. An edited copy of the original photo gives the best alignment.
+The user supplied and approved the [comic illustration from FAVPNG](https://favpng.com/png_view/spiderman-standing-superhero-in-red-and-blue-costume-illustration-png/GWwhkQiL). The 820 × 1400 JPG was cropped at x=100..799, y=20..719 and saved as lossless PNG. Its retained decoded pixels are unchanged. Background removal is performed by a separate display mask, not by editing those pixels.
 
-## Current image source
+The [existing Peter Parker source](https://favpng.com/png_view/spider-woman-spider-man-homecoming-film-series-youtube-costume-suit-png/H3x7qnpE) supplies the temporary alternate. That source labels it Editorial Use. These notes record provenance, not a broader rights grant. No reference-site code or imagery from the Spydyy or Lando Norris portfolios is shipped.
 
-The realistic render sheet was downloaded from [FAVPNG, uploaded by aulonocara](https://favpng.com/png_view/spider-woman-spider-man-homecoming-film-series-youtube-costume-suit-png/H3x7qnpE). The source labels it **Editorial Use**; no broader rights are claimed. It is an internet-sourced demo, not a portrait of Kaustubh or generated artwork. The page includes a visible source link.
+## Reuse
 
-Original image URL: https://img.favpng.com/12/3/16/spider-man-homecoming-film-series-youtube-costume-suit-png-favpng-JfpiUa2iLKRBrsTUrAL4krNmU.jpg
+Load the CSS and deferred JS. Use a native disabled button with `data-face-reveal` and `data-face-geometry` pointing at the matching contour/mapping JSON. Inside `.face-reveal__art`, put the default image in `.face-reveal__frame`. Add a hidden same-origin image with `data-face-source` for the alternate photograph. The controller creates the SVG layer and enables the button only after both the mapping and source image load. Source or mapping failures retain the default illustration with the control disabled. Without JavaScript, the default illustration remains.
 
-The 820 x 976 JPEG is stored locally. CSS shows two 300 x 360 crops from the same sheet: the masked portrait begins at x=434, y=20; the unmasked portrait begins at x=75, y=20. A mild contrast/brightness filter neutralizes the preview's light checker background, and multiply blending matches the portfolio's paper. The soft reveal mask stays on each crop frame, so image positioning does not offset pointer coordinates. Loading both frames uses the same cached asset. Both image-generation attempts returned no usable asset.
-
-## Reuse elsewhere
-
-Load the CSS and JS once, then add a native button with two images. Load the script with `defer`, or after the markup. Every `[data-face-reveal]` present at initialization gets its own controller. Dynamic mounting/unmounting is outside this static-site component's scope.
-
-```html
-<link rel="stylesheet" href="assets/css/face-reveal.css">
-<script src="assets/js/face-reveal.js" defer></script>
-
-<button class="face-reveal" data-face-reveal type="button" disabled
-        aria-label="Reveal the face behind the mask" aria-pressed="false">
-  <img class="face-reveal__image" src="assets/images/face-masked.svg"
-       width="480" height="560" alt="Masked portrait" draggable="false">
-  <img class="face-reveal__image face-reveal__alternate"
-       src="assets/images/face-normal.svg" width="480" height="560"
-       alt="" aria-hidden="true" draggable="false">
-</button>
-```
-
-Constrain the containing element's width. The simple base image establishes the aspect ratio; the live crop frames reserve a 5:6 aspect ratio. The default `disabled` attribute prevents an unusable control until the alternate image loads. Without JavaScript, or if the alternate image fails, the default portrait stays visible.
-
-The radius is 44% of the button width, with a 65% solid center and a feathered edge. Change the multiplier in `update()` and the CSS gradient stops to tune it. Position and radius ease toward the pointer using a time-based 65 ms response. Animation stops when settled or reset. Reduced-motion preference and browsers without CSS masks get an immediate full-image swap.
+The optional `silhouette` path defines the illustration outline used for pointer hit testing. Each geometry row contains `[targetY, targetLeft, targetRight, sourceY, sourceLeft, sourceRight]`; `path` defines the same closed head contour. A different portrait requires a matching map, rather than reusing this Spider-Man-specific geometry.
 
 ## Validation
 
-Checked in desktop Chrome and Chrome mobile emulation: mouse movement, leave/reset, pin/unpin, Enter/Space/Escape, blur reset, touch taps, vertical touch scrolling without accidental toggles, reduced motion, failed alternate image, no-JavaScript fallback, simulated lack of CSS-mask support, and horizontal overflow. The face control remains excluded from the existing comic web-shot behavior by `all-changes`' button guard. Physical iOS/Safari testing remains a useful follow-up.
+Checked trail continuity across re-entry and rapid movement, transparent-margin clicks, fully opaque face texture, matching settled-hover and pinned-face pixels, and the cheek and jaw pixels that previously remained red, actual-path trail generation, full-face settling, idle render shutdown, head-only hit testing, scaled/rotated left cheek/right cheek/jaw tracking, keyboard pin/reset, touch taps, reduced motion, caption removal and responsive overflow. The lossless default image remains unchanged. The build includes all required assets.
 
-The realistic-image update was also checked for aligned masked/unmasked crops, loading, hover, click, keyboard toggles, and mobile taps/overflow.
-
-Run `npm run dev` for a local preview at `http://localhost:5500`. Run `npm run build` to include the feature and assets in `public/`.
+Run `npm run dev` for local preview on port 5500 and `npm run build` to create `public/`.
