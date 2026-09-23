@@ -1,0 +1,23 @@
+{
+  "source_filename": "spiderman-standing-superhero-in-red-and-blue-costume-illustration-GWwhkQiL.jpg",
+  "source_sha256": "99fb4d7f5a887c0e4b77565d9360e25cae0e315448cc35d31b51eb59e97a7087",
+  "source_dimensions": [
+    820,
+    1400
+  ],
+  "crop_box_left_top_right_bottom": [
+    100,
+    20,
+    800,
+    720
+  ],
+  "output_dimensions": [
+    700,
+    700
+  ],
+  "output_format": "PNG",
+  "resized": false,
+  "decoded_pixels_identical": true,
+  "source_unchanged": true,
+  "note": "PNG preserves the retained decoded JPG pixels exactly. Existing JPEG compression and the baked-in checkerboard remain. Preview only."
+}

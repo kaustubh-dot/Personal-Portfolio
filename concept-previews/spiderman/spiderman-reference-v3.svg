@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="620" viewBox="0 0 800 620" role="img" aria-labelledby="title desc">
+<title id="title">Spider-Man portrait — reference-proportion study</title>
+<desc id="desc">An editable SVG portrait with a compact rounded mask, large curved white eye lenses, a short broad neck and wide navy-panelled shoulders. Red fabric texture and subtle shading follow the supplied reference. Preview only, awaiting approval.</desc>
+<defs>
+ <clipPath id="head"><path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340C294 378 320 406 350 423C367 433 384 439 400 440C416 439 433 433 450 423C480 406 506 378 525 340C550 291 559 232 554 169C549 87 494 25 400 25Z"/></clipPath>
+ <clipPath id="body"><path d="M-10 730L13 646C28 592 65 561 131 534L271 481C297 470 309 449 310 423L306 342H494L490 423C491 449 503 470 529 481L669 534C735 561 772 592 787 646L810 730Z"/></clipPath>
+ <linearGradient id="red" x1="0" y1=".15" x2="1" y2=".8" gradientUnits="objectBoundingBox"><stop stop-color="#bd444e"/><stop offset=".28" stop-color="#ad2437"/><stop offset=".55" stop-color="#94182a"/><stop offset=".8" stop-color="#b72e3d"/><stop offset="1" stop-color="#601a28"/></linearGradient>
+ <linearGradient id="chest-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c54c55"/><stop offset=".36" stop-color="#9c2437"/><stop offset=".68" stop-color="#ba3544"/><stop offset="1" stop-color="#6f1b2b"/></linearGradient>
+ <radialGradient id="crown-light" cx=".3" cy=".1" r=".85"><stop stop-color="#ef9190" stop-opacity=".49"/><stop offset=".4" stop-color="#c95863" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <radialGradient id="side-shade" cx=".95" cy=".65" r=".66"><stop stop-color="#210f1a" stop-opacity=".49"/><stop offset="1" stop-color="#441220" stop-opacity="0"/></radialGradient>
+ <radialGradient id="chin-shade" cx=".48" cy="0" r=".78"><stop stop-color="#1a0c19" stop-opacity=".86"/><stop offset=".54" stop-color="#3a0c20" stop-opacity=".4"/><stop offset="1" stop-color="#590d25" stop-opacity="0"/></radialGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#40505e"/><stop offset=".28" stop-color="#223749"/><stop offset=".6" stop-color="#122a3d"/><stop offset="1" stop-color="#071823"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#63727c"/><stop offset=".2" stop-color="#293d46"/><stop offset=".58" stop-color="#08141c"/><stop offset=".8" stop-color="#1b2b32"/><stop offset="1" stop-color="#050e16"/></linearGradient>
+ <linearGradient id="lens" x1=".2" y1="0" x2=".85" y2="1"><stop stop-color="#f6f8f4"/><stop offset=".28" stop-color="#d9e1df"/><stop offset=".58" stop-color="#f9faf3"/><stop offset="1" stop-color="#98acb2"/></linearGradient>
+ <linearGradient id="web-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d18a8a" stop-opacity=".55"/><stop offset=".4" stop-color="#7f7677" stop-opacity=".48"/><stop offset="1" stop-color="#080f1c" stop-opacity=".5"/></linearGradient>
+ <pattern id="fabric" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M.4 0L0 .4M3.2 1.4L1.4 3.2" stroke="#140c17" stroke-opacity=".24" stroke-width=".7"/><path d="M.6 2.2L2.2 .6" stroke="#ffcfca" stroke-opacity=".16" stroke-width=".65"/></pattern>
+ <pattern id="lens-mesh" width="2.3" height="2.3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".38" fill="#405664" opacity=".43"/></pattern>
+ <g id="mask-web" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 25V263M307 38Q316 82 328 137Q346 204 383 260M261 98Q278 170 310 214L379 265M243 208Q278 222 313 245L378 268M250 295Q276 280 298 290L373 276M271 350Q284 322 319 307L380 280M321 407Q315 370 342 333L389 284M353 434L360 388L376 334L394 287"/>
+<path d="M493 38Q484 82 472 137Q454 204 417 260M539 98Q522 170 490 214L421 265M557 208Q522 222 487 245L422 268M550 295Q524 280 502 290L427 276M529 350Q516 322 481 307L420 280M479 407Q485 370 458 333L411 284M447 434L440 388L424 334L406 287"/>
+<path d="M262 102Q285 98 318 82Q360 72 400 49Q440 72 482 82Q515 98 538 102M245 179Q286 181 330 167Q368 168 400 141Q432 168 470 167Q514 181 555 179M245 244Q287 254 350 247Q376 247 400 225Q424 247 450 247Q513 254 555 244M250 295Q278 282 301 291Q342 311 380 281Q391 269 400 270Q409 269 420 281Q458 311 499 291Q522 282 550 295M270 352Q292 320 320 309Q352 301 378 312Q400 310 422 312Q448 301 480 309Q508 320 530 352M310 399Q318 363 344 348Q360 345 374 354Q400 351 426 354Q440 345 456 348Q482 363 490 399M350 424Q354 408 359 405Q400 410 441 405Q446 408 450 424"/>
+</g>
+ <g id="suit-web" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M400 406V730M348 401Q343 444 330 483L299 539L268 605L239 730M305 446L289 489M452 401Q457 444 470 483L501 539L532 605L561 730M495 446L511 489M203 512L167 557L115 611L70 730M597 512L633 557L685 611L730 730"/>
+<path d="M304 440Q330 451 350 440Q377 457 400 451Q423 457 450 440Q470 451 496 440M288 478Q312 490 331 479Q365 502 400 494Q435 502 469 479Q488 490 512 478M256 516Q278 534 307 522Q352 548 400 537Q448 548 493 522Q522 534 544 516M227 559Q265 581 287 566Q343 596 400 581Q457 596 513 566Q535 581 573 559M196 613Q230 627 266 615Q332 645 400 630Q468 645 534 615Q570 627 604 613M178 670Q209 683 251 671Q325 702 400 686Q475 702 549 671Q591 683 622 670M25 608Q62 610 93 590Q127 592 153 573M13 658Q43 663 76 644Q106 645 126 624M6 711Q29 715 57 703Q80 705 98 686M775 608Q738 610 707 590Q673 592 647 573M787 658Q757 663 724 644Q694 645 674 624M794 711Q771 715 743 703Q720 705 702 686"/></g>
+ <path id="panel" d="M265 483L291 492L280 532L238 566Q198 603 184 647L160 730H-10L13 646C28 592 65 561 131 534Z"/>
+ <path id="eye-rim" d="M270 164C288 207 336 226 388 286C380 306 364 326 340 334C322 340 301 326 289 304C268 267 261 217 270 164Z"/>
+ <path id="eye-glass" d="M283 203C305 235 340 250 369 286C362 303 350 315 336 318C322 320 308 307 299 289C285 261 282 232 283 203Z"/>
+ <g id="eye">
+  <use href="#eye-rim" fill="#3d1622" transform="translate(0 3)" stroke="#3c1521" stroke-width="5"/>
+  <use href="#eye-rim" fill="url(#rim)" stroke="#17242a" stroke-width="2.2"/>
+  <path d="M272 177C274 243 283 292 311 316Q342 344 376 298" fill="none" stroke="#667780" stroke-width="1.8" opacity=".64"/>
+  <use href="#eye-glass" fill="url(#lens)" stroke="#050f17" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#eye-glass" fill="url(#lens-mesh)"/>
+  <path d="M290 222Q300 254 310 271L304 263Q295 247 290 222" fill="#fff" opacity=".7"/>
+  <path d="M287 229Q288 267 306 293Q318 311 336 312" fill="none" stroke="#f4f8f6" stroke-width="1.8" opacity=".74"/>
+  <path d="M294 260L300 276M303 276L309 289" stroke="#a8b3b1" stroke-width="1.2" opacity=".5"/>
+ </g>
+</defs>
+<path fill="#fbfaf7" d="M0 0H800V730H0Z"/>
+<g transform="translate(0 -70)">
+<!-- A broad bust and short neck, following the supplied photograph's silhouette. -->
+<path d="M-10 730L13 646C28 592 65 561 131 534L271 481C297 470 309 449 310 423L306 342H494L490 423C491 449 503 470 529 481L669 534C735 561 772 592 787 646L810 730Z" fill="url(#chest-red)" stroke="#ab6b71" stroke-width="1.5"/>
+<g clip-path="url(#body)">
+ <use href="#panel" fill="url(#blue)"/>
+ <use href="#panel" transform="translate(800 0) scale(-1 1)" fill="url(#blue)"/>
+ <path d="M252 493L280 502L271 528Q220 565 198 607L176 665L157 730M548 493L520 502L529 528Q580 565 602 607L624 665L643 730" fill="none" stroke="#9a5863" stroke-width="9"/>
+ <path d="M252 493L280 502L271 528Q220 565 198 607L176 665L157 730M548 493L520 502L529 528Q580 565 602 607L624 665L643 730" fill="none" stroke="#182d3b" stroke-width="5"/>
+ <path d="M251 493L276 503L266 527Q215 562 194 607L172 665L153 730M549 493L524 503L534 527Q585 562 606 607L628 665L647 730" fill="none" stroke="#b3b7b9" stroke-width="1.6" opacity=".55"/>
+ <path d="M75 606Q121 561 194 538L226 543Q151 569 110 616Z" fill="#7b91a0" opacity=".15"/>
+ <path d="M587 553Q704 576 751 664L775 730H692Q683 619 587 553Z" fill="#051b2a" opacity=".26"/>
+ <path d="M292 418Q400 472 508 418L531 507Q484 537 400 543Q316 537 269 507Z" fill="url(#chin-shade)"/>
+ <path d="M310 431Q316 468 291 495M490 431Q484 468 509 495" fill="none" stroke="#e57b7e" stroke-width="3" opacity=".24"/>
+ <use href="#suit-web" stroke="#261c29" stroke-width="2.5" opacity=".83"/>
+ <use href="#suit-web" stroke="url(#web-light)" stroke-width=".75" transform="translate(-.6 -.6)"/>
+ <path d="M-10 730L13 646C28 592 65 561 131 534L271 481C297 470 309 449 310 423L306 342H494L490 423C491 449 503 470 529 481L669 534C735 561 772 592 787 646L810 730Z" fill="url(#fabric)"/>
+</g>
+</g>
+<g transform="translate(0 -25)">
+<!-- Compact, rounded head; fabric continues naturally into the neck. -->
+<path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340C294 378 320 406 350 423C367 433 384 439 400 440C416 439 433 433 450 423C480 406 506 378 525 340C550 291 559 232 554 169C549 87 494 25 400 25Z" fill="url(#red)"/>
+<g clip-path="url(#head)">
+ <path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340C294 378 320 406 350 423C367 433 384 439 400 440C416 439 433 433 450 423C480 406 506 378 525 340C550 291 559 232 554 169C549 87 494 25 400 25Z" fill="url(#crown-light)"/>
+ <path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340C294 378 320 406 350 423C367 433 384 439 400 440C416 439 433 433 450 423C480 406 506 378 525 340C550 291 559 232 554 169C549 87 494 25 400 25Z" fill="url(#side-shade)"/>
+ <path d="M257 209Q244 307 291 366Q293 381 302 391Q270 352 258 302Z" fill="#e16d74" opacity=".29"/>
+ <path d="M520 194Q546 305 499 366Q487 393 459 413Q492 373 492 344Q524 282 514 238Z" fill="#341722" opacity=".23"/>
+ <path d="M391 255Q382 287 376 307Q388 317 400 318Q412 317 424 307Q418 287 409 255Z" fill="#bf3d46" opacity=".3"/>
+ <path d="M389 303Q400 313 412 304" fill="none" stroke="#3d0f1f" stroke-width="3" opacity=".35"/>
+ <path d="M322 379Q347 428 400 437Q454 428 478 379Q455 415 400 412Q345 415 322 379Z" fill="#551929" opacity=".3"/>
+ <path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340C294 378 320 406 350 423C367 433 384 439 400 440C416 439 433 433 450 423C480 406 506 378 525 340C550 291 559 232 554 169C549 87 494 25 400 25Z" fill="url(#fabric)"/>
+ <use href="#mask-web" stroke="#271d27" stroke-width="2.65" opacity=".84"/>
+ <use href="#mask-web" stroke="url(#web-light)" stroke-width=".7" transform="translate(-.65 -.6)"/>
+</g>
+<path d="M400 25C306 25 251 87 246 169C241 232 250 291 275 340" fill="none" stroke="#e5b1ad" stroke-width="1.8" opacity=".38"/>
+<use href="#eye" transform="translate(0 -30)"/>
+<use href="#eye" transform="translate(800 -30) scale(-1 1)"/>
+</g>
+</svg>

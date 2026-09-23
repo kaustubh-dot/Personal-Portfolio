@@ -32,9 +32,11 @@
       context.imageSmoothingQuality = 'high';
       context.save();
       context.clip(new Path2D(path));
+      // Full integer-height destination rows avoid fractional coverage alpha
+      // differences between Chromium canvas rasterizers (224 vs 255 alpha).
       rows.forEach(([y, left, right, sourceY, sourceLeft, sourceRight]) => {
         context.drawImage(source, sourceLeft, sourceY - .6, Math.max(1, sourceRight - sourceLeft), 1.3,
-          left - .7, y - .6, Math.max(1, right - left) + 1.4, 1.3);
+          left - .7, y, Math.max(1, right - left) + 1.4, 1);
       });
       context.restore();
       const id = 'face-liquid-' + ++instance;

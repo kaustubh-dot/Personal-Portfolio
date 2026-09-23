@@ -14,7 +14,9 @@ Pointer positions use the SVG screen transform's inverse, so head tracking accou
 
 ## Face alignment
 
-The original photograph and illustrated mask have different silhouettes. Simply overlaying the smaller photograph left red mask wedges along the cheeks and temples. `spiderman-face-map.json` maps the temporary photographic head into the measured illustration contour, including the lower jaw. The browser aligns it once in a canvas, then uses that texture inside the same SVG contour for all reveal states. The original illustration is never warped or recolored.
+The original photograph and illustrated mask have different silhouettes. Simply overlaying the smaller photograph left red mask wedges along the cheeks and temples. `spiderman-face-map.json` maps the temporary photographic head into the measured illustration contour, including the lower jaw. The browser aligns it once in a canvas using full integer-height destination rows, then uses that texture inside the same SVG contour for all reveal states. The original illustration is never warped or recolored.
+
+Fractional overlapping destination rows caused the in-app browser to generate face pixels at 224/255 alpha while standalone Chrome generated 255/255. Integer-height rows eliminate that rasterization difference and preserve opaque face pixels.
 
 The alternate remains an upscaled photographic demo with limited source resolution. A matching illustrated unmasked portrait or the user's own approved portrait can replace it later.
 
