@@ -4,7 +4,7 @@ The Behind the mask section shows the approved comic Spider-Man illustration at 
 
 ## Interaction
 
-Mouse or pen movement over the measured head contour reveals the temporary Peter Parker face through a connected liquid trail. The leading area is roughly a quarter of the head width; recent drops form a tail that dissipates over 900 ms. Each drop has its own lifetime and eases to zero size; moving away or re-entering elsewhere leaves earlier drops intact. An opened leading area finishes receding independently when movement resumes. A fixed pool of 96 drops bounds the work, with slots reserved for outgoing leading areas; rapid input cannot evict a visible drop. An SVG blur merges those points into a continuous liquid edge. A final discrete alpha threshold keeps the revealed pixels fully opaque, preventing the mask and web lines underneath from blending into the photograph during movement. The filter outputs white RGB so alpha and luminance compositing agree. The filter is bounded to the head region.
+Mouse or pen movement over the measured head contour reveals the temporary Peter Parker face through a connected liquid trail. The leading area is roughly a quarter of the head width; recent drops form a tail that dissipates over 2600 ms. Each drop has its own lifetime and eases to zero size; moving away or re-entering elsewhere leaves earlier drops intact. An opened leading area finishes receding independently when movement resumes. A fixed pool of 160 drops bounds the work, with slots reserved for outgoing leading areas; rapid input cannot evict a visible drop. An SVG blur merges those points into a continuous liquid edge. A final discrete alpha threshold keeps the revealed pixels fully opaque, preventing the mask and web lines underneath from blending into the photograph during movement. The filter outputs white RGB so alpha and luminance compositing agree. The filter is bounded to the head region.
 
 Pausing starts opening the whole face after 420 ms. Click or tap to pin the full face; click or tap again to restore the mask. Enter and Space toggle, Escape resets, and blur, resize, page hiding or leaving the viewport resets the effect. Vertical touch swipes scroll without pinning. Reduced motion uses an immediate face reveal without a moving trail. Rendering stops once the effect settles.
 
@@ -22,10 +22,10 @@ The alternate remains an upscaled photographic demo with limited source resoluti
 
 - `assets/js/face-reveal.js`: alignment, contour hit testing, bounded SVG trail and input handling. No GSAP or Three.js dependency.
 - `assets/css/face-reveal.css`: transparent illustration placement and responsive layout.
-- `assets/images/spiderman-comic-chest.png`: approved 700 × 700 crop, byte-identical to the preview.
+- `assets/images/spiderman-comic-chest.webp`: approved 700 × 700 crop.
 - `assets/images/spiderman-comic-silhouette.svg`: transparent outer silhouette of the illustration.
 - `assets/images/spiderman-face-map.json`: head contour and scanline correspondence to the demo photograph.
-- `assets/images/spiderman-portrait-pair.jpg`: original temporary Peter Parker source sheet.
+- `assets/images/spiderman-portrait-pair.webp`: lossless head-region WebP extracted from the temporary Peter Parker source sheet.
 - `index.html`: the Behind the mask component.
 
 ## Provenance and quality

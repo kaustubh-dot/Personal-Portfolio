@@ -10,11 +10,14 @@
     return node;
   };
 
-  document.querySelectorAll('[data-face-reveal]').forEach(async (surface) => {
+  async function initSurface(surface) {
     const source = surface.querySelector('[data-face-source]');
     const art = surface.querySelector('.face-reveal__art');
     if (!source || !art || !surface.dataset.faceGeometry) return;
     try {
+      if (!source.getAttribute('src') && source.dataset.src) {
+        source.src = source.dataset.src;
+      }
       const [geometry] = await Promise.all([
         fetch(surface.dataset.faceGeometry).then(response => {
           if (!response.ok) throw new Error('Face geometry unavailable');
@@ -72,25 +75,47 @@
         id: id + '-mask', ...region, maskUnits: 'userSpaceOnUse', 'mask-type': 'alpha'
       }, defs);
       const liquid = svgNode('g', { filter: `url(#${id}-goo)`, fill: 'white' }, mask);
-      const tailNodes = Array.from({ length: 96 }, () => svgNode('circle', { r: 0 }, liquid));
+      const tailNodes = Array.from({ length: 160 }, () => svgNode('circle', { r: 0 }, liquid));
       const lead = svgNode('ellipse', { rx: 0, ry: 0 }, liquid);
       const clipped = svgNode('g', { 'clip-path': `url(#${id}-contour)` }, overlay);
       const revealed = svgNode('g', { mask: `url(#${id}-mask)` }, clipped);
-      svgNode('image', { href: canvas.toDataURL('image/png'), width, height }, revealed);
+      const alignedHref = await new Promise((resolve) => {
+        if (typeof canvas.toBlob === 'function') {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              window.addEventListener('pagehide', () => URL.revokeObjectURL(url), { once: true });
+              resolve(url);
+            } else {
+              resolve(canvas.toDataURL('image/png'));
+            }
+          }, 'image/png');
+        } else {
+          resolve(canvas.toDataURL('image/png'));
+        }
+      });
+      svgNode('image', { href: alignedHref, width, height }, revealed);
       svgNode('path', { d: path, fill: 'none', stroke: '#15151c', 'stroke-width': 1.8 }, revealed);
 
       const baseRadius = bounds.width * .24;
       const fullRadius = Math.hypot(bounds.width, bounds.height) * 1.08;
-      const trailLife = 1300;
-      let hovering = false, pinned = false, frame = 0, previousTime = 0;
+      const trailLife = 2600;
+      let hovering = false, pinned = false, frame = 0, previousTime = 0, activeTailCount = 0;
       let x = 0, y = 0, targetX = 0, targetY = 0, radius = 0, lastMove = 0;
       let history = [], press = null, ignoreClick = false;
       const stop = () => { cancelAnimationFrame(frame); frame = 0; previousTime = 0; };
+      function pruneHistory(now) {
+        let write = 0;
+        for (let i = 0; i < history.length; i++) {
+          if (now - history[i].time < trailLife) history[write++] = history[i];
+        }
+        history.length = write;
+      }
       function paint(px, py, size, now, retiring = false) {
-        history = history.filter(point => now - point.time < trailLife);
+        pruneHistory(now);
         // Keep living drops in place. Reserve a few slots for the outgoing
         // leading area; pointer event bursts must never evict a visible drop.
-        if (history.length >= tailNodes.length - (retiring ? 0 : 8)) return;
+        if (history.length >= tailNodes.length - (retiring ? 0 : 12)) return;
         if (!retiring && history.some(point => now - point.time < 90 && Math.hypot(px - point.x, py - point.y) < 12)) return;
         history.push({ x: px, y: py, radius: size, time: now });
       }
@@ -116,19 +141,24 @@
         // accurately aligned face, including the temples and lower jaw.
         const dwell = hovering ? Math.max(0, Math.min(1, (now - lastMove - 420) / 560)) : 0;
         const targetRadius = hovering ? baseRadius + (fullRadius - baseRadius) * dwell : 0;
-        radius += (targetRadius - radius) * (1 - Math.exp(-dt / (hovering ? 95 : 105)));
+        radius += (targetRadius - radius) * (1 - Math.exp(-dt / (hovering ? 95 : 260)));
         lead.setAttribute('cx', x.toFixed(2)); lead.setAttribute('cy', y.toFixed(2));
         lead.setAttribute('rx', (radius * (1 + speed * .3)).toFixed(2));
         lead.setAttribute('ry', (radius * (1 - speed * .1)).toFixed(2));
         lead.setAttribute('transform', `rotate(${Math.atan2(dy, dx) * 180 / Math.PI} ${x} ${y})`);
-        history = history.filter(point => now - point.time < trailLife);
-        tailNodes.forEach((node, index) => {
-          const point = history[index];
-          if (!point) { node.setAttribute('r', '0'); return; }
+        pruneHistory(now);
+        const count = history.length;
+        for (let i = 0; i < count; i++) {
+          const point = history[i];
+          const node = tailNodes[i];
           const life = Math.max(0, 1 - (now - point.time) / trailLife);
           node.setAttribute('cx', point.x.toFixed(2)); node.setAttribute('cy', point.y.toFixed(2));
           node.setAttribute('r', (point.radius * life * life * (3 - 2 * life)).toFixed(2));
-        });
+        }
+        for (let i = count; i < activeTailCount; i++) {
+          tailNodes[i].setAttribute('r', '0');
+        }
+        activeTailCount = count;
         const unsettled = Math.abs(x - targetX) + Math.abs(y - targetY) + Math.abs(targetRadius - radius) > .3;
         if (unsettled || history.length || (hovering && dwell < 1)) frame = requestAnimationFrame(animate);
         else {
@@ -211,9 +241,10 @@
         update();
       });
       function reset() {
-        stop(); hovering = false; pinned = false; radius = 0; history = []; press = null;
+        stop(); hovering = false; pinned = false; radius = 0; history.length = 0; press = null;
         lead.setAttribute('rx', 0); lead.setAttribute('ry', 0);
-        tailNodes.forEach(node => node.setAttribute('r', 0));
+        for (let i = 0; i < activeTailCount; i++) tailNodes[i].setAttribute('r', '0');
+        activeTailCount = 0;
         surface.classList.remove('is-active'); state();
       }
       surface.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); reset(); } });
@@ -231,5 +262,29 @@
       surface.classList.add('is-unavailable');
       console.warn('Face reveal unavailable:', error.message);
     }
+  }
+
+  document.querySelectorAll('[data-face-reveal]').forEach((surface) => {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (nearObserver) nearObserver.disconnect();
+      initSurface(surface);
+    };
+    let nearObserver = null;
+    if ('IntersectionObserver' in window) {
+      nearObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start();
+      }, { rootMargin: '600px 0px' });
+      nearObserver.observe(surface);
+    }
+    const scheduleIdle = () => {
+      if (started) return;
+      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 3500 });
+      else setTimeout(start, 2000);
+    };
+    if (document.readyState === 'complete') scheduleIdle();
+    else window.addEventListener('load', scheduleIdle, { once: true });
   });
 })();

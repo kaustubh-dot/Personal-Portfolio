@@ -36,31 +36,67 @@
     '<ellipse cx="60" cy="76" rx="2.5" ry="5" fill="#15151C"/>' +
   '</svg>';
 
-  const venomCharacter = '<svg viewBox="0 0 120 164" aria-hidden="true" focusable="false">' +
-    '<g stroke="#030406" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M52 62 37 40Q29 28 48 12M68 62 83 40Q91 28 72 12" fill="none" stroke-width="15"/>' +
-      '<path d="M52 62 37 40Q29 28 48 12M68 62 83 40Q91 28 72 12" fill="none" stroke="#1A1F28" stroke-width="8"/>' +
-      '<path d="m43 18 8-12 9 4 9-4 8 12-9 8-8-11-8 11Z" fill="#08090C"/>' +
-      '<path d="M44 58Q60 50 76 58L80 87Q60 106 40 87Z" fill="#08090C"/>' +
-      '<path d="M42 66 24 81 11 68" fill="none" stroke-width="13"/>' +
-      '<path d="M42 66 24 81 11 68" fill="none" stroke="#1A1F28" stroke-width="7"/>' +
-      '<path d="M12 70 5 62m8 6-2-13m3 13 6-10" fill="none" stroke="#030406" stroke-width="6"/>' +
-      '<g class="spider-wave"><path d="m78 66 18 14 12-20" fill="none" stroke-width="13"/>' +
-        '<path d="m78 66 18 14 12-20" fill="none" stroke="#1A1F28" stroke-width="7"/>' +
-        '<path d="m108 63-5-12m6 10 2-15m0 16 7-9" fill="none" stroke="#030406" stroke-width="6"/></g>' +
-      '<ellipse cx="60" cy="123" rx="30" ry="35" fill="#07080B"/>' +
+  const venomCharacter = '<svg viewBox="-12 0 144 170" aria-hidden="true" focusable="false">' +
+    // Flowing symbiote tendrils behind Venom's hanging shoulders & legs (with cool-silver rim sheen so they pop on #050608!)
+    '<g fill="none" stroke-linecap="round">' +
+      '<path d="M44 68C26 60 12 46 2 28M39 79C20 82 6 95 -4 110M77 68C95 58 110 46 122 30M81 82C100 84 114 96 124 112" stroke="#040508" stroke-width="5.2"/>' +
+      '<path d="M44 68C26 60 12 46 2 28M39 79C20 82 6 95 -4 110M77 68C95 58 110 46 122 30M81 82C100 84 114 96 124 112" stroke="#A6B7CE" stroke-width="1.5" opacity=".78"/>' +
     '</g>' +
-    '<g fill="none" stroke="#CBD4E2" stroke-width="1.4" opacity=".52">' +
-      '<path d="M35 110Q60 95 85 110M39 70Q60 58 81 70"/>' +
+    // Subtle outer silver-slate comic rim around full silhouette so Venom reads crisply against obsidian dark mode
+    '<g fill="none" stroke="#9AA9C0" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55">' +
+      '<path d="M52 62 36 40Q28 27 47 12M68 62 84 40Q92 27 73 12"/>' +
+      '<path d="M41 66 23 81 10 67" stroke-width="15.5"/>' +
+      '<path class="spider-wave" d="m79 66 18 14 12-20" stroke-width="15.5"/>' +
     '</g>' +
-    '<g fill="none" stroke="#F4F7FA" stroke-width="2.1" stroke-linecap="round">' +
-      '<path d="m57 70-8-7m8 10-10-1m9 5-9 6m11-13 8-7m-8 10 10-1m-9 5 9 6"/>' +
+    // Main obsidian muscular body with crisp ink outlines & cool graphite fill
+    '<g stroke="#040508" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M52 62 36 40Q28 27 47 12M68 62 84 40Q92 27 73 12" fill="none" stroke-width="15.5"/>' +
+      '<path d="M52 62 36 40Q28 27 47 12M68 62 84 40Q92 27 73 12" fill="none" stroke="#141923" stroke-width="9.5"/>' +
+      // Boots gripping the symbiote web thread
+      '<path d="m42 18 8-12 10 4 10-4 8 12-9 8-9-11-9 11Z" fill="#0E121A" stroke="#8F9FB8" stroke-width="1.6"/>' +
+      '<path d="m42 18 8-12 10 4 10-4 8 12-9 8-9-11-9 11Z" fill="#0B0E14" stroke="#040508" stroke-width="3"/>' +
+      // Broad muscular upside-down Venom torso
+      '<path d="M40 57Q60 47 80 57L84 88Q60 110 36 88Z" fill="#0B0E14" stroke="#8F9FB8" stroke-width="5.2"/>' +
+      '<path d="M40 57Q60 47 80 57L84 88Q60 110 36 88Z" fill="#0B0E14" stroke="#040508" stroke-width="3.6"/>' +
+      // Left arm & clawed symbiote hand
+      '<path d="M41 66 23 81 10 67" fill="none" stroke-width="13.5"/>' +
+      '<path d="M41 66 23 81 10 67" fill="none" stroke="#141923" stroke-width="8"/>' +
+      '<path d="M11 69 3 60m9 7-3-14m4 14 7-11" fill="none" stroke="#9AA9C0" stroke-width="6.2"/>' +
+      '<path d="M11 69 3 60m9 7-3-14m4 14 7-11" fill="none" stroke="#0A0C12" stroke-width="3.4"/>' +
+      // Waving right arm & clawed symbiote hand
+      '<g class="spider-wave">' +
+        '<path d="m79 66 18 14 12-20" fill="none" stroke-width="13.5"/>' +
+        '<path d="m79 66 18 14 12-20" fill="none" stroke="#141923" stroke-width="8"/>' +
+        '<path d="m109 62-5-13m6 11 3-16m0 17 8-10" fill="none" stroke="#9AA9C0" stroke-width="6.2"/>' +
+        '<path d="m109 62-5-13m6 11 3-16m0 17 8-10" fill="none" stroke="#0A0C12" stroke-width="3.4"/>' +
+      '</g>' +
+      // Sculpted Venom head with crisp cool-silver outer rim so it pops cleanly off obsidian dark mode
+      '<ellipse cx="60" cy="126" rx="31" ry="36" fill="#090C11" stroke="#9AA9C0" stroke-width="5.2"/>' +
+      '<ellipse cx="60" cy="126" rx="31" ry="36" fill="#090C11" stroke="#040508" stroke-width="3.6"/>' +
     '</g>' +
-    '<polygon points="60,68 63.5,75 60,84 56.5,75" fill="#F4F7FA"/>' +
-    '<g fill="#F7F9FC">' +
-      '<path d="m32 117 26 15q-6 17-18 8-7-5-8-23Z"/>' +
-      '<path class="spider-wink" d="m88 117-26 15q6 17 18 8 7-5 8-23Z"/>' +
+    // Crisp 2-tone cel-shaded cool-silver comic highlights (matching rooftop & Behind-the-Mask Venom!)
+    '<g fill="none" stroke-linecap="round">' +
+      '<path d="M35 39Q32 29 44 17M85 39Q88 29 76 17" stroke="#8A9BB5" stroke-width="2.4" opacity=".82"/>' +
+      '<path d="M40 62Q60 53 80 62" stroke="#4D5B72" stroke-width="3.2" opacity=".8"/>' +
+      '<path d="M42 103Q60 93 78 103" stroke="#7E90AA" stroke-width="2.2" opacity=".75"/>' +
+      '<path d="M35 122Q36 101 52 95" stroke="#C8D6EA" stroke-width="2.6" opacity=".82"/>' +
+      '<path d="M84 126Q83 147 68 156" stroke="#6E7F99" stroke-width="2.2" opacity=".68"/>' +
+      '<path d="M25 78 15 69" stroke="#B6C5DA" stroke-width="1.8" opacity=".78"/>' +
     '</g>' +
+    // Upside-down iconic bent-elbow white Venom chest spider emblem (matching rooftop & Behind-the-Mask chest spider!)
+    '<g fill="none" stroke="#F0F5FC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M57 76 47 72 41 64M56 79 44 79 38 74M56 82 46 86 41 93M58 84 50 91 47 97"/>' +
+      '<path d="M63 76 73 72 79 64M64 79 76 79 82 74M64 82 74 86 79 93M62 84 70 91 73 97"/>' +
+    '</g>' +
+    '<path d="M60 64L64.5 72L63 79L60 82L57 79L55.5 72Z" fill="#F0F5FC"/>' +
+    '<path d="M60 82L63 86L60 92L57 86Z" fill="#D2DDEB"/>' +
+    // Iconic jagged curved milky-white Venom eyes (with winking right eye!)
+    '<g fill="#F7FAFE" stroke="#040508" stroke-width="1.5" stroke-linejoin="round">' +
+      '<path d="M33 119C41 124 51 128 57 134C54 146 44 147 38 140C33 135 31 127 33 119Z"/>' +
+      '<path class="spider-wink" d="M87 119C79 124 69 128 63 134C66 146 76 147 82 140C87 135 89 127 87 119Z"/>' +
+    '</g>' +
+    // Subtle fierce white fang/grin accent hint? Keep sleek masked Venom eyes matching Behind-the-Mask & rooftop!
+    '<path d="M48 112Q60 107 72 112" fill="none" stroke="#53627A" stroke-width="1.4" opacity=".65"/>' +
   '</svg>';
 
   function finish() {
@@ -77,7 +113,14 @@
   button.addEventListener('pointerup', event => event.stopPropagation());
 
   button.addEventListener('click', () => {
-    if (playing || window.VenomTheme?.isTransitioning()) return;
+    if (window.VenomTheme?.isTransitioning()) return;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, doc.scrollHeight - doc.clientHeight);
+    const scrollTop = window.scrollY || doc.scrollTop;
+    if (maxScroll > 0 && scrollTop / maxScroll > 0.35) {
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+    if (playing) return;
     const rect = badge.getBoundingClientRect();
     const left = Math.max(6, Math.min(rect.left + rect.width / 2 - 92, innerWidth - 190));
     const anchor = rect.left + rect.width / 2 - left;
@@ -95,8 +138,9 @@
       : 'M' + anchor.toFixed(1) + ' 0Q' + anchor.toFixed(1) + ' ' + (drop / 2) + ' 92 ' + drop;
     effect.innerHTML = isDark
       ? '<svg class="spider-thread" viewBox="0 0 184 ' + drop + '" style="height:' + drop + 'px" aria-hidden="true">' +
-        '<path d="' + thread + '" fill="none" stroke="#050608" stroke-width="6.5" stroke-linecap="round"/>' +
-        '<path d="' + thread + '" fill="none" stroke="#CBD4E2" stroke-width="1.4" opacity=".68"/></svg>' +
+        '<path d="' + thread + '" fill="none" stroke="#8E9FB8" stroke-width="7.4" stroke-linecap="round" opacity=".55"/>' +
+        '<path d="' + thread + '" fill="none" stroke="#06080D" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="' + thread + '" fill="none" stroke="#D8E3F2" stroke-width="1.5" opacity=".82"/></svg>' +
         '<div class="spider-hanger">' + venomCharacter + '</div><span class="spider-thwip">LASH!</span>'
       : '<svg class="spider-thread" viewBox="0 0 184 ' + drop + '" style="height:' + drop + 'px" aria-hidden="true">' +
         '<path d="' + thread + '" fill="none" stroke="#FBFAF5" stroke-width="5"/>' +

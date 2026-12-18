@@ -80,17 +80,26 @@
   }
 
   const rail = document.querySelector('.gallery-rail');
+  const railCount = document.querySelector('.rail-count');
   const panels = [...rail.querySelectorAll('.gallery-panel')];
   const slideButtons = [...document.querySelectorAll('[data-slide]')];
   let selected = 0, railScheduled = false;
   rail.tabIndex = 0;
-  function panelOffset(panel) {
-    return panel.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - parseFloat(getComputedStyle(rail).paddingLeft);
+  function panelOffset(panel, railLeft, padLeft) {
+    return panel.getBoundingClientRect().left - railLeft + rail.scrollLeft - padLeft;
   }
   function readRail() {
-    selected = panels.reduce((best, panel, index) =>
-      Math.abs(panelOffset(panel) - rail.scrollLeft) < Math.abs(panelOffset(panels[best]) - rail.scrollLeft) ? index : best, 0);
-    document.querySelector('.rail-count').textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
+    const railLeft = rail.getBoundingClientRect().left;
+    const padLeft = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+    const scrollLeft = rail.scrollLeft;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < panels.length; i++) {
+      const dist = Math.abs(panelOffset(panels[i], railLeft, padLeft) - scrollLeft);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    }
+    selected = best;
+    railCount.textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
     slideButtons.forEach(button => {
       button.disabled = Number(button.dataset.slide) < 0 ? selected === 0 : selected === panels.length - 1;
     });
@@ -98,7 +107,9 @@
   }
   function movePanel(direction) {
     const target = Math.max(0, Math.min(panels.length - 1, selected + direction));
-    rail.scrollTo({ left: panelOffset(panels[target]), behavior: reduce.matches ? 'instant' : 'smooth' });
+    const railLeft = rail.getBoundingClientRect().left;
+    const padLeft = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+    rail.scrollTo({ left: panelOffset(panels[target], railLeft, padLeft), behavior: reduce.matches ? 'instant' : 'smooth' });
   }
   slideButtons.forEach(button => button.addEventListener('click', () => movePanel(Number(button.dataset.slide))));
   rail.addEventListener('scroll', () => {
@@ -156,14 +167,18 @@
     root.classList.toggle('has-image-cursor', enabled);
     if (!enabled) cursor.classList.remove('visible');
   }
+  let heroRect = null;
   triggers.forEach(button => {
+    if (button === hero) {
+      button.addEventListener('pointerenter', () => { heroRect = hero.getBoundingClientRect(); });
+    }
     button.addEventListener('pointermove', event => {
       if (!root.classList.contains('has-image-cursor')) return;
-      cursor.style.left = event.clientX + 'px';
-      cursor.style.top = event.clientY + 'px';
+      cursor.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0) translate(-50%,-50%)';
       cursor.classList.add('visible');
       if (button === hero) {
-        const r = hero.getBoundingClientRect(), x = (event.clientX - r.left) / r.width - .5;
+        const r = heroRect || (heroRect = hero.getBoundingClientRect());
+        const x = (event.clientX - r.left) / r.width - .5;
         hero.style.setProperty('--hero-x', (x * 15).toFixed(2) + 'px');
         hero.style.setProperty('--hero-turn', (x * 3).toFixed(2) + 'deg');
       }
@@ -171,15 +186,16 @@
     button.addEventListener('pointerleave', () => {
       cursor.classList.remove('visible');
       if (button === hero) {
+        heroRect = null;
         hero.style.setProperty('--hero-x', '0px');
         hero.style.setProperty('--hero-turn', '0deg');
       }
     });
     button.addEventListener('blur', () => cursor.classList.remove('visible'));
   });
-  addEventListener('scroll', () => cursor.classList.remove('visible'), { passive: true });
+  addEventListener('scroll', () => { heroRect = null; cursor.classList.remove('visible'); }, { passive: true });
   addEventListener('blur', () => cursor.classList.remove('visible'));
-  addEventListener('resize', syncPointer);
+  addEventListener('resize', () => { heroRect = null; syncPointer(); });
   finePointer.addEventListener('change', syncPointer);
   reduce.addEventListener('change', syncPointer);
   syncPointer();
