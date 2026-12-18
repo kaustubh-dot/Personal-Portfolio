@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 function initScene() {
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, finePointer ? 2 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.setClearColor(0x000000, 0);
 
@@ -454,6 +454,12 @@ const handLocal = new THREE.Vector3(handLocalPt[0], handLocalPt[1], -0.04);
 function handWorld() {
   return rooftopPose.localToWorld(handLocal.clone());
 }
+const shotLocalPt = figUV(0.38, 0.60);
+const shotLocal = new THREE.Vector3(shotLocalPt[0], shotLocalPt[1], 0.06);
+function shotOriginWorld() {
+  rooftopHero.updateMatrixWorld(true);
+  return rooftopPose.localToWorld(shotLocal.clone());
+}
 
 function moonTexture(dark = false) {
   const size = 512;
@@ -757,11 +763,79 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 const camBase = { x: 0, y: 5, z: 14 };
+const lookStart = new THREE.Vector3(moonAnchor.x - 4.6, moonAnchor.y - 2.2, moonAnchor.z);
+function updateCameraLayout() {
+  const aspect = innerWidth / Math.max(1, innerHeight);
+  const portrait = aspect < 1 ? Math.min(1, (1 - aspect) / 0.54) : 0;
+  camera.fov = 55 + 7 * portrait;
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+  camBase.x = 4.2 * portrait;
+  camBase.y = 5 + 5.2 * portrait;
+  camBase.z = 14 + 8.0 * portrait;
+  lookStart.set(
+    moonAnchor.x - 4.6 + 2.7 * portrait,
+    moonAnchor.y - 2.2 + 5.5 * portrait,
+    moonAnchor.z
+  );
+}
+updateCameraLayout();
+camera.position.set(camBase.x, camBase.y, camBase.z);
+camera.lookAt(lookStart);
 const mouse = { x: 0, y: 0 };
 addEventListener('pointermove', (e) => {
+  if (!finePointer) return;
   mouse.x = e.clientX / innerWidth - 0.5;
   mouse.y = e.clientY / innerHeight - 0.5;
 });
+
+const tracers = [];
+const impactTimers = new Set();
+const MAX_ACTIVE_TRACERS = 6;
+const shotProjVec = new THREE.Vector3();
+
+function clearTracers() {
+  tracers.length = 0;
+  impactTimers.forEach((id) => clearTimeout(id));
+  impactTimers.clear();
+}
+
+window.addEventListener('venomthemetransitionstart', () => {
+  clearTracers();
+  tx.clearRect(0, 0, innerWidth, innerHeight);
+});
+
+function shotOriginScreen() {
+  shotProjVec.copy(shotOriginWorld()).project(camera);
+  let sx = (shotProjVec.x * 0.5 + 0.5) * innerWidth;
+  let sy = (-shotProjVec.y * 0.5 + 0.5) * innerHeight;
+  if (shotProjVec.z > 1) {
+    sx = innerWidth + 40;
+    sy = -40;
+  }
+  return { x: sx, y: sy };
+}
+
+function spawnShotTracer(x, y, dark) {
+  if (tracers.length >= MAX_ACTIVE_TRACERS) tracers.shift();
+  const origin = shotOriginScreen();
+  tracers.push({
+    tx: x,
+    ty: y,
+    sx: origin.x,
+    sy: origin.y,
+    dark,
+    startedAt: performance.now(),
+    duration: dark ? 880 : 840,
+    seed: Math.random() * Math.PI * 2,
+    bend: (Math.random() < 0.5 ? 1 : -1) * (0.75 + Math.random() * 0.45),
+    crimson: Math.random() < 0.35
+  });
+  if (!trailRaf) trailRaf = requestAnimationFrame(trailLoop);
+
+  // Snappy subtle recoil flick on the perched rooftop figure (keeps rooftopPose tilt intact)
+  gsap.fromTo(rooftopHero.rotation, { z: 0 }, { z: -0.05, duration: 0.08, yoyo: true, repeat: 1, overwrite: 'auto' });
+}
 
 const WORDS = ['THWACK!', 'BAM!', 'ZAP!', 'GOTCHA!', 'SNAP!'];
 
@@ -871,12 +945,19 @@ function isWebShotBlocked(target) {
 function fireWebShot(x, y) {
   if (reduceMotion) return;
   if (window.VenomTheme && window.VenomTheme.isTransitioning()) return;
-  if (isDarkTheme) {
-    venomGooSplash(x, y);
-    return;
-  }
-  comicBurst(x, y);
-  webSplat(x, y);
+  const dark = isDarkTheme;
+  spawnShotTracer(x, y, dark);
+  const timerId = setTimeout(() => {
+    impactTimers.delete(timerId);
+    if (window.VenomTheme && window.VenomTheme.isTransitioning()) return;
+    if (dark) {
+      venomGooSplash(x, y);
+    } else {
+      comicBurst(x, y);
+      webSplat(x, y);
+    }
+  }, 95);
+  impactTimers.add(timerId);
 }
 
 addEventListener('pointerdown', (e) => {
@@ -929,7 +1010,6 @@ addEventListener('pointercancel', () => {
 });
 
 const clock = new THREE.Clock();
-const lookStart = new THREE.Vector3(moonAnchor.x - 4.6, moonAnchor.y - 2.2, moonAnchor.z);
 const look = new THREE.Vector3();
 
 // Cap rendering at ~60fps (no benefit on 120/144Hz panels) and, only if a device
@@ -1045,8 +1125,7 @@ function tick(now = performance.now()) {
 }
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
+  updateCameraLayout();
   renderer.setSize(innerWidth, innerHeight);
   if (reduceMotion) renderer.render(scene, camera);
 });
@@ -1054,11 +1133,171 @@ addEventListener('resize', () => {
 const trailC = document.getElementById('webTrail');
 const tx = trailC.getContext('2d');
 function sizeTrail() {
-  trailC.width = innerWidth;
-  trailC.height = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, finePointer ? 2 : 1.5);
+  trailC.width = Math.round(innerWidth * dpr);
+  trailC.height = Math.round(innerHeight * dpr);
+  trailC.style.width = innerWidth + 'px';
+  trailC.style.height = innerHeight + 'px';
+  tx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 sizeTrail();
 addEventListener('resize', sizeTrail);
+
+// Draw live 3D-projected click/tap tracers from Spider-Man or Venom's wrist to the impact point.
+function drawClickTracer(tr, now) {
+  const age = Math.max(0, now - tr.startedAt);
+  if (age >= tr.duration) return false;
+
+  // Keep origin glued to the live perched figure wrist (falls back cleanly when scrolled below hero)
+  const liveOrigin = shotOriginScreen();
+  const sx = liveOrigin.x;
+  const sy = liveOrigin.y;
+  const ex = tr.tx;
+  const ey = tr.ty;
+
+  const dx = ex - sx;
+  const dy = ey - sy;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist;
+  const ny = dx / dist;
+
+  const flightMs = 150;
+  const holdEndMs = tr.dark ? 540 : 500;
+  const progress = Math.min(1, age / flightMs);
+  const easedHead = 1 - Math.pow(1 - progress, 2.4);
+  const alpha = age > holdEndMs ? Math.max(0, 1 - (age - holdEndMs) / (tr.duration - holdEndMs)) : 1;
+  const steps = 22;
+  const maxStep = Math.max(2, Math.ceil(steps * easedHead));
+
+  tx.save();
+  tx.lineCap = 'round';
+  tx.lineJoin = 'round';
+
+  if (tr.dark) {
+    // Organic writhing wet-obsidian Venom symbiote tendril lash with silver/crimson sheen & barbs
+    const waveT = age * 0.015;
+    const amp = Math.min(42, dist * 0.09) * tr.bend;
+    const pts = [];
+    for (let i = 0; i <= maxStep; i++) {
+      const u = (i / steps);
+      const env = Math.sin(u * Math.PI);
+      const sCurve = Math.sin(u * Math.PI * 1.9 + tr.seed * 0.35) * amp * env;
+      const writhe = Math.sin(waveT - u * 6.5 + tr.seed) * 11 * env * (0.4 + 0.6 * u);
+      const off = sCurve + writhe;
+      pts.push([sx + dx * u + nx * off, sy + dy * u + ny * off, u]);
+    }
+
+    // 1. Cool-silver outer rim so the black symbiote lash reads crisply over the pitch-black sky
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0, u0] = pts[i - 1];
+      const [x1, y1] = pts[i];
+      const taper = 1 - u0 * 0.58;
+      tx.strokeStyle = tr.crimson
+        ? `rgba(224,30,58,${(alpha * 0.66).toFixed(3)})`
+        : `rgba(202,216,238,${(alpha * 0.62).toFixed(3)})`;
+      tx.lineWidth = Math.max(2.6, 8.8 * taper);
+      tx.beginPath();
+      tx.moveTo(x0, y0);
+      tx.lineTo(x1, y1);
+      tx.stroke();
+    }
+
+    // 2. Thick obsidian core
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0, u0] = pts[i - 1];
+      const [x1, y1] = pts[i];
+      const taper = 1 - u0 * 0.62;
+      tx.strokeStyle = `rgba(5,6,9,${(alpha * 0.98).toFixed(3)})`;
+      tx.lineWidth = Math.max(2.0, 6.4 * taper);
+      tx.beginPath();
+      tx.moveTo(x0, y0);
+      tx.lineTo(x1, y1);
+      tx.stroke();
+    }
+
+    // 3. Gleaming silver specular filament + tiny flicking symbiote barbs
+    tx.strokeStyle = `rgba(232,240,252,${(alpha * 0.88).toFixed(3)})`;
+    tx.lineWidth = 1.75;
+    tx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const px = pts[i][0] + nx * 1.4;
+      const py = pts[i][1] + ny * 1.4;
+      if (i === 0) tx.moveTo(px, py);
+      else tx.lineTo(px, py);
+    }
+    tx.stroke();
+
+    for (let i = 4; i < pts.length - 2; i += 5) {
+      const [px, py, u] = pts[i];
+      const dirSign = (i % 2 === 0 ? 1 : -1) * (tr.bend >= 0 ? 1 : -1);
+      const len = (14 + 8 * Math.sin(waveT + i)) * (1 - u * 0.35);
+      const bx = px + nx * dirSign * len - (dx / dist) * 10;
+      const by = py + ny * dirSign * len - (dy / dist) * 10;
+      tx.strokeStyle = i % 10 === 4
+        ? `rgba(224,30,58,${(alpha * 0.72).toFixed(3)})`
+        : `rgba(196,210,232,${(alpha * 0.65).toFixed(3)})`;
+      tx.lineWidth = 1.5;
+      tx.beginPath();
+      tx.moveTo(px, py);
+      tx.quadraticCurveTo(px + nx * dirSign * len * 0.45, py + ny * dirSign * len * 0.45, bx, by);
+      tx.stroke();
+    }
+  } else {
+    // Crisp Spider-Man comic web shot: dark ink border + vibrant red core + silk glint + web cross-knots
+    const arcLift = Math.min(72, dist * 0.16);
+    const cpx = sx + dx * 0.5;
+    const cpy = sy + dy * 0.5 - arcLift;
+    const pts = [];
+    for (let i = 0; i <= maxStep; i++) {
+      const u = i / steps;
+      const mu = 1 - u;
+      const px = mu * mu * sx + 2 * mu * u * cpx + u * u * ex;
+      const py = mu * mu * sy + 2 * mu * u * cpy + u * u * ey;
+      pts.push([px, py, u]);
+    }
+
+    // 1. Crisp comic ink casing
+    tx.strokeStyle = `rgba(21,21,28,${(alpha * 0.95).toFixed(3)})`;
+    tx.lineWidth = 6.2;
+    tx.beginPath();
+    pts.forEach(([px, py], i) => (i === 0 ? tx.moveTo(px, py) : tx.lineTo(px, py)));
+    tx.stroke();
+
+    // 2. Vibrant Spider-Man crimson silk strand
+    tx.strokeStyle = `rgba(224,32,47,${alpha.toFixed(3)})`;
+    tx.lineWidth = 3.4;
+    tx.beginPath();
+    pts.forEach(([px, py], i) => (i === 0 ? tx.moveTo(px, py) : tx.lineTo(px, py)));
+    tx.stroke();
+
+    // 3. Crisp off-white comic silk glint
+    tx.strokeStyle = `rgba(251,250,245,${(alpha * 0.92).toFixed(3)})`;
+    tx.lineWidth = 1.4;
+    tx.beginPath();
+    pts.forEach(([px, py], i) => (i === 0 ? tx.moveTo(px + nx * 0.9, py + ny * 0.9) : tx.lineTo(px + nx * 0.9, py + ny * 0.9)));
+    tx.stroke();
+
+    // 4. Tiny comic web cross-knots along the strand
+    tx.strokeStyle = `rgba(21,21,28,${(alpha * 0.62).toFixed(3)})`;
+    tx.lineWidth = 1.3;
+    for (let i = 3; i < pts.length - 1; i += 4) {
+      const [px, py] = pts[i];
+      const [prevX, prevY] = pts[i - 1];
+      const sdx = px - prevX;
+      const sdy = py - prevY;
+      const sl = Math.hypot(sdx, sdy) || 1;
+      const snx = (-sdy / sl) * 6.5;
+      const sny = (sdx / sl) * 6.5;
+      tx.beginPath();
+      tx.moveTo(px - snx, py - sny);
+      tx.lineTo(px + snx, py + sny);
+      tx.stroke();
+    }
+  }
+
+  tx.restore();
+  return true;
+}
 
 // The trail loop only runs while the pointer is moving or the trail is retracting,
 // so an idle page does no per-frame canvas work.
@@ -1078,7 +1317,7 @@ addEventListener('pointermove', (e) => {
 function trailLoop(now) {
   trailRaf = 0;
   if (now - trailLastMove > 350 && trail.length) trail.pop();
-  tx.clearRect(0, 0, trailC.width, trailC.height);
+  tx.clearRect(0, 0, innerWidth, innerHeight);
   if (trail.length > 2) {
     const nowT = now * 0.006;
     if (isDarkTheme) tx.lineCap = 'round';
@@ -1136,7 +1375,10 @@ function trailLoop(now) {
       }
     }
   }
-  if (trail.length) trailRaf = requestAnimationFrame(trailLoop);
+  for (let i = tracers.length - 1; i >= 0; i--) {
+    if (!drawClickTracer(tracers[i], now)) tracers.splice(i, 1);
+  }
+  if (trail.length || tracers.length) trailRaf = requestAnimationFrame(trailLoop);
 }
 
 
@@ -1147,11 +1389,12 @@ document.addEventListener('visibilitychange', () => {
       rafId = 0;
     }
     trail.length = 0;
-    tx.clearRect(0, 0, trailC.width, trailC.height);
+    tx.clearRect(0, 0, innerWidth, innerHeight);
     if (trailRaf) {
       cancelAnimationFrame(trailRaf);
       trailRaf = 0;
     }
+    clearTracers();
   } else if (sceneRunning && !reduceMotion && !rafId) {
     clock.getDelta();
     lastFrameAt = 0;
@@ -1163,7 +1406,7 @@ return () => {
   sceneRunning = true;
   dispatchEvent(new Event('scroll'));
   tick();
-  if (!reduceMotion) gsap.from(camera.position, { z: 24, y: 8, duration: 2.6, ease: 'power3.out' });
+  if (!reduceMotion) gsap.from(camera.position, { z: camBase.z + 9, y: camBase.y + 3, duration: 2.6, ease: 'power3.out' });
 };
 }
 
@@ -1233,30 +1476,31 @@ if (!reduceMotion) {
   gsap.utils.toArray('.flip3d').forEach((element) => {
     gsap.to(element, { opacity: 1, rotateX: 0, y: 0, duration: 1.3, ease: 'back.out(1.5)', transformPerspective: 900, scrollTrigger: { trigger: element, start: 'top 90%', once: true } });
   });
-  // Scroll-velocity skew: one quickSetter plus a ticker that eases back to 0 and then
-  // unregisters itself (no tween allocated per scroll event; layer promoted only while skewed).
-  const skewWrap = document.querySelector('.skew-wrap');
-  const skewSet = gsap.quickSetter(skewWrap, 'skewY', 'deg');
-  let skew = 0;
-  function relaxSkew(time, deltaMs) {
-    skew *= Math.exp(-deltaMs / 200);
-    if (Math.abs(skew) < 0.01) {
-      skew = 0;
-      skewSet(0);
-      skewWrap.style.willChange = '';
-      gsap.ticker.remove(relaxSkew);
-      return;
-    }
-    skewSet(skew);
-  }
-  ScrollTrigger.create({
-    onUpdate(self) {
-      skew = Math.max(-4, Math.min(4, self.getVelocity() / -450));
-      skewWrap.style.willChange = 'transform';
+  // Scroll-velocity skew on desktop fine pointers only (keeps mobile touch momentum scroll smooth & GPU-light).
+  if (finePointer) {
+    const skewWrap = document.querySelector('.skew-wrap');
+    const skewSet = gsap.quickSetter(skewWrap, 'skewY', 'deg');
+    let skew = 0;
+    function relaxSkew(time, deltaMs) {
+      skew *= Math.exp(-deltaMs / 200);
+      if (Math.abs(skew) < 0.01) {
+        skew = 0;
+        skewSet(0);
+        skewWrap.style.willChange = '';
+        gsap.ticker.remove(relaxSkew);
+        return;
+      }
       skewSet(skew);
-      gsap.ticker.add(relaxSkew);
     }
-  });
+    ScrollTrigger.create({
+      onUpdate(self) {
+        skew = Math.max(-4, Math.min(4, self.getVelocity() / -450));
+        skewWrap.style.willChange = 'transform';
+        skewSet(skew);
+        gsap.ticker.add(relaxSkew);
+      }
+    });
+  }
 }
 
 if (finePointer && !reduceMotion) {

@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .theme-toggle {
@@ -11,6 +12,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -687,12 +689,14 @@
 
 /* Responsive nav handling */
 @media (max-width: 760px) {
-  .nav-actions { gap: 8px; }
+  .nav-actions { gap: 7px; }
   .theme-toggle {
     width: 36px;
     height: 36px;
   }
   .theme-toggle svg { width: 16px; height: 16px; }
+  .venom-goo-splash { width: 185px; height: 185px; }
+  .venom-goo-splash .vg-word { font-size: 24px; }
   [data-theme="dark"] .hero h1 .row > span {
     -webkit-text-stroke: 2px #F4F7FA;
     text-shadow: 3px 3px 0 #7E8B9E, 5px 5px 0 #010203;
@@ -709,9 +713,9 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .nav-actions { gap: 6px; }
-  .theme-toggle { width: 32px; height: 32px; }
+  .theme-toggle { width: 34px; height: 34px; }
   .theme-toggle svg { width: 15px; height: 15px; }
 }
 

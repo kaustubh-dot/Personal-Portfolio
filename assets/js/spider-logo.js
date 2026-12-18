@@ -201,7 +201,12 @@
     playing.timer = setTimeout(finish, duration);
   });
 
-  addEventListener('resize', finish);
+  let lastWidth = window.innerWidth;
+  addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    finish();
+  }, { passive: true });
   addEventListener('pagehide', finish);
   addEventListener('venomthemetransitionstart', finish);
   addEventListener('venomthemechange', finish);

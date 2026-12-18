@@ -250,7 +250,12 @@
       surface.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); reset(); } });
       surface.addEventListener('blur', reset);
       window.addEventListener('blur', reset);
-      window.addEventListener('resize', reset, { passive: true });
+      let lastWidth = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        reset();
+      }, { passive: true });
       document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
       motion.addEventListener('change', reset);
       new IntersectionObserver(entries => { if (!entries[0].isIntersecting) reset(); }).observe(surface);
