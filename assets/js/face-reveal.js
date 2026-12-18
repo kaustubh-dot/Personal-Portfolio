@@ -146,16 +146,21 @@
         if (hovering || radius > 0 || history.length) surface.classList.add('is-active');
         if (!frame) frame = requestAnimationFrame(animate);
       }
-      function locate(event) {
+      function facePoint(event) {
         const matrix = overlay.getScreenCTM();
-        if (!matrix) return false;
+        if (!matrix) return null;
         // SVG's inverse transform includes ancestor scaling and rotation.
         const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
         const rowIndex = Math.round(point.y) - rows[0][0];
         const row = rows[rowIndex];
-        if (!row || point.x < row[1] - 7 || point.x > row[2] + 7) return false;
-        const nextX = Math.max(row[1], Math.min(row[2], point.x));
-        const nextY = point.y;
+        if (!row || point.x < row[1] - 7 || point.x > row[2] + 7) return null;
+        return { x: Math.max(row[1], Math.min(row[2], point.x)), y: point.y };
+      }
+      function locate(event) {
+        const hit = facePoint(event);
+        if (!hit) return false;
+        const nextX = hit.x;
+        const nextY = hit.y;
         const now = performance.now();
         const distance = Math.hypot(nextX - targetX, nextY - targetY);
         if (!hovering) {
@@ -200,7 +205,7 @@
       surface.addEventListener('pointerup', () => { press = null; });
       surface.addEventListener('pointercancel', () => { press = null; ignoreClick = true; leave(); });
       surface.addEventListener('click', event => {
-        if (ignoreClick && event.detail !== 0) return;
+        if (event.detail !== 0 && (ignoreClick || !facePoint(event))) return;
         pinned = !pinned;
         if (!pinned) { hovering = false; radius = fullRadius; history = []; }
         update();

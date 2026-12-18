@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <!-- Sony Venom wet obsidian-charcoal tile -->
+  <rect width="600" height="600" rx="70" fill="#07080B"/>
+  <!-- Subtle cool-silver car-paint top sheen -->
+  <path d="M98 38C214 14 386 14 502 38" stroke="#D2DCEB" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+  <!-- Whisper-fine pale silver organic corner veins (kept clear of eyes) -->
+  <path d="M12 484C56 468 96 492 138 538M0 546C42 536 74 556 98 598" stroke="#C6D0E0" stroke-width="6" stroke-linecap="round" opacity=".2"/>
+  <path d="M588 112C544 128 506 104 464 58M600 50C558 62 526 42 502 2" stroke="#C6D0E0" stroke-width="6" stroke-linecap="round" opacity=".2"/>
+  <!-- 100% clear, bold, sweeping milky-white Sony Venom (Tom Hardy) winged eyes -->
+  <path d="M40 132C66 174 114 212 174 246C216 270 250 296 270 328C226 370 156 382 104 342C60 308 38 242 40 132Z" fill="#F7F9FC"/>
+  <path d="M560 132C534 174 486 212 426 246C384 270 350 296 330 328C374 370 444 382 496 342C540 308 562 242 560 132Z" fill="#F7F9FC"/>
+</svg>
