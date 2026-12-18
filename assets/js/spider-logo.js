@@ -36,6 +36,33 @@
     '<ellipse cx="60" cy="76" rx="2.5" ry="5" fill="#15151C"/>' +
   '</svg>';
 
+  const venomCharacter = '<svg viewBox="0 0 120 164" aria-hidden="true" focusable="false">' +
+    '<g stroke="#030406" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M52 62 37 40Q29 28 48 12M68 62 83 40Q91 28 72 12" fill="none" stroke-width="15"/>' +
+      '<path d="M52 62 37 40Q29 28 48 12M68 62 83 40Q91 28 72 12" fill="none" stroke="#1A1F28" stroke-width="8"/>' +
+      '<path d="m43 18 8-12 9 4 9-4 8 12-9 8-8-11-8 11Z" fill="#08090C"/>' +
+      '<path d="M44 58Q60 50 76 58L80 87Q60 106 40 87Z" fill="#08090C"/>' +
+      '<path d="M42 66 24 81 11 68" fill="none" stroke-width="13"/>' +
+      '<path d="M42 66 24 81 11 68" fill="none" stroke="#1A1F28" stroke-width="7"/>' +
+      '<path d="M12 70 5 62m8 6-2-13m3 13 6-10" fill="none" stroke="#030406" stroke-width="6"/>' +
+      '<g class="spider-wave"><path d="m78 66 18 14 12-20" fill="none" stroke-width="13"/>' +
+        '<path d="m78 66 18 14 12-20" fill="none" stroke="#1A1F28" stroke-width="7"/>' +
+        '<path d="m108 63-5-12m6 10 2-15m0 16 7-9" fill="none" stroke="#030406" stroke-width="6"/></g>' +
+      '<ellipse cx="60" cy="123" rx="30" ry="35" fill="#07080B"/>' +
+    '</g>' +
+    '<g fill="none" stroke="#CBD4E2" stroke-width="1.4" opacity=".52">' +
+      '<path d="M35 110Q60 95 85 110M39 70Q60 58 81 70"/>' +
+    '</g>' +
+    '<g fill="none" stroke="#F4F7FA" stroke-width="2.1" stroke-linecap="round">' +
+      '<path d="m57 70-8-7m8 10-10-1m9 5-9 6m11-13 8-7m-8 10 10-1m-9 5 9 6"/>' +
+    '</g>' +
+    '<polygon points="60,68 63.5,75 60,84 56.5,75" fill="#F4F7FA"/>' +
+    '<g fill="#F7F9FC">' +
+      '<path d="m32 117 26 15q-6 17-18 8-7-5-8-23Z"/>' +
+      '<path class="spider-wink" d="m88 117-26 15q6 17 18 8 7-5 8-23Z"/>' +
+    '</g>' +
+  '</svg>';
+
   function finish() {
     if (!playing) return;
     clearTimeout(playing.timer);
@@ -50,7 +77,7 @@
   button.addEventListener('pointerup', event => event.stopPropagation());
 
   button.addEventListener('click', () => {
-    if (playing) return;
+    if (playing || window.VenomTheme?.isTransitioning()) return;
     const rect = badge.getBoundingClientRect();
     const left = Math.max(6, Math.min(rect.left + rect.width / 2 - 92, innerWidth - 190));
     const anchor = rect.left + rect.width / 2 - left;
@@ -62,11 +89,19 @@
     effect.style.top = rect.bottom - 3 + 'px';
     effect.style.height = drop + 160 + 'px';
     effect.style.setProperty('--drop', drop + 'px');
-    const thread = 'M' + anchor.toFixed(1) + ' 0Q' + anchor.toFixed(1) + ' ' + (drop / 2) + ' 92 ' + drop;
-    effect.innerHTML = '<svg class="spider-thread" viewBox="0 0 184 ' + drop + '" style="height:' + drop + 'px" aria-hidden="true">' +
-      '<path d="' + thread + '" fill="none" stroke="#FBFAF5" stroke-width="5"/>' +
-      '<path d="' + thread + '" fill="none" stroke="#15151C" stroke-width="1.5"/></svg>' +
-      '<div class="spider-hanger">' + character + '</div><span class="spider-thwip">THWIP!</span>';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const thread = isDark
+      ? 'M' + anchor.toFixed(1) + ' 0Q' + (anchor + 14).toFixed(1) + ' ' + (drop * 0.35).toFixed(1) + ' ' + (anchor - 8).toFixed(1) + ' ' + (drop * 0.68).toFixed(1) + 'T92 ' + drop
+      : 'M' + anchor.toFixed(1) + ' 0Q' + anchor.toFixed(1) + ' ' + (drop / 2) + ' 92 ' + drop;
+    effect.innerHTML = isDark
+      ? '<svg class="spider-thread" viewBox="0 0 184 ' + drop + '" style="height:' + drop + 'px" aria-hidden="true">' +
+        '<path d="' + thread + '" fill="none" stroke="#050608" stroke-width="6.5" stroke-linecap="round"/>' +
+        '<path d="' + thread + '" fill="none" stroke="#CBD4E2" stroke-width="1.4" opacity=".68"/></svg>' +
+        '<div class="spider-hanger">' + venomCharacter + '</div><span class="spider-thwip">LASH!</span>'
+      : '<svg class="spider-thread" viewBox="0 0 184 ' + drop + '" style="height:' + drop + 'px" aria-hidden="true">' +
+        '<path d="' + thread + '" fill="none" stroke="#FBFAF5" stroke-width="5"/>' +
+        '<path d="' + thread + '" fill="none" stroke="#15151C" stroke-width="1.5"/></svg>' +
+        '<div class="spider-hanger">' + character + '</div><span class="spider-thwip">THWIP!</span>';
     document.body.appendChild(effect);
     button.classList.add('spider-is-playing');
     button.setAttribute('aria-busy', 'true');
@@ -124,6 +159,8 @@
 
   addEventListener('resize', finish);
   addEventListener('pagehide', finish);
+  addEventListener('venomthemetransitionstart', finish);
+  addEventListener('venomthemechange', finish);
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
   reduced.addEventListener('change', finish);
 })();

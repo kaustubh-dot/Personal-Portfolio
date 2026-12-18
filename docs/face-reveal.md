@@ -1,7 +1,5 @@
 # Face reveal experiment
 
-Branch: `codex/face-hover-experiment`, based on `all-changes` at `637b9ab`.
-
 The Behind the mask section shows the approved comic Spider-Man illustration at up to 560 CSS pixels wide. Its checkerboard background is hidden by an independent SVG silhouette, exposing the existing page background. The visible caption and source/demo text have been removed at the user's request.
 
 ## Interaction
@@ -32,7 +30,7 @@ The alternate remains an upscaled photographic demo with limited source resoluti
 
 ## Provenance and quality
 
-The user supplied and approved the [comic illustration from FAVPNG](https://favpng.com/png_view/spiderman-standing-superhero-in-red-and-blue-costume-illustration-png/GWwhkQiL). The 820 × 1400 JPG was cropped at x=100..799, y=20..719 and saved as lossless PNG. Its retained decoded pixels are unchanged. Background removal is performed by a separate display mask, not by editing those pixels.
+The user supplied and approved the [comic illustration from FAVPNG](https://favpng.com/png_view/spiderman-standing-superhero-in-red-and-blue-costume-illustration-png/GWwhkQiL). The 820 × 1400 JPG was cropped at x=100..799, y=20..719 and saved losslessly. Its retained decoded pixels are unchanged. Background removal is performed by a separate display mask, not by editing those pixels.
 
 The [existing Peter Parker source](https://favpng.com/png_view/spider-woman-spider-man-homecoming-film-series-youtube-costume-suit-png/H3x7qnpE) supplies the temporary alternate. That source labels it Editorial Use. These notes record provenance, not a broader rights grant. No reference-site code or imagery from the Spydyy or Lando Norris portfolios is shipped.
 

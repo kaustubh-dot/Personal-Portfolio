@@ -6,21 +6,27 @@
   <meta name="theme-color" content="#FBFAF5">
   <title>Kaustubh Upadhya — Selected Work</title>
   <meta name="description" content="The portfolio of Kaustubh Upadhya, an AI & Data Science student based in Hyderabad, India.">
+  <script>
+    (function(){try{if(localStorage.getItem('portfolio-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#050608');}}catch(e){}})();
+  </script>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;450;500;550;600;650;700;800&family=Bangers&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=venom-v7">
   <link rel="stylesheet" href="assets/css/side-quests.css">
   <link rel="stylesheet" href="assets/css/home-interactions.css">
   <link rel="stylesheet" href="assets/css/face-reveal.css?v=solid-scanlines">
+  <link rel="stylesheet" href="assets/css/venom-theme.css?v=venom-v7">
   <script src="assets/js/boot.js?v=loader-simple" defer></script>
-  <script src="assets/js/spider-logo.js" defer></script>
-  <script src="assets/js/face-reveal.js?v=solid-scanlines" defer></script>
+  <script src="assets/js/venom-theme.js?v=venom-v7" defer></script>
+  <script src="assets/js/spider-logo.js?v=venom-v3" defer></script>
+  <script src="assets/js/face-reveal.js?v=venom-v6" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/main.js?v=loader-simple" defer></script>
+  <script src="assets/js/main.js?v=venom-v7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -39,13 +45,24 @@
   <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
   <div class="hud hud-br" aria-hidden="true">SCROLL <b id="hudScroll">000%</b></div>
   <nav aria-label="Main navigation">
-    <button class="nav-logo spider-logo hoverable" type="button" aria-label="Play Spider-Man animation" title="A friendly neighborhood surprise" data-label="THWIP!"><span class="publisher-logo"><img src="assets/images/favicon.svg" width="54" height="54" alt=""></span><span class="publisher-name">KAUSTUBH<br>UPADHYA</span></button>
+    <button class="nav-logo spider-logo hoverable" type="button" aria-label="Play Spider-Man animation" title="A friendly neighborhood surprise" data-label="THWIP!"><span class="publisher-logo"><img class="logo-light" src="assets/images/favicon.svg" width="54" height="54" alt=""><img class="logo-dark" src="assets/images/favicon-venom.svg?v=venom-v2" width="54" height="54" alt=""></span><span class="publisher-name">KAUSTUBH<br>UPADHYA</span></button>
     <div class="nav-links">
       <a class="hoverable" href="#work">Work</a>
       <a class="hoverable" href="#about">About</a>
       <a class="hoverable" href="#contact">Contact</a>
     </div>
-    <a class="nav-resume hoverable" href="assets/docs/Kaustubh_Upadhya_Résumé.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle hoverable" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M20.4 14.7A8.6 8.6 0 0 1 9.3 3.6a8.6 8.6 0 1 0 11.1 11.1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a class="nav-resume hoverable" href="assets/docs/Kaustubh_Upadhya_Résumé.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
   <main id="top">
     <div class="skew-wrap">
@@ -176,7 +193,8 @@
             <button class="face-reveal face-reveal--comic" type="button" data-face-reveal data-face-geometry="assets/images/spiderman-face-map.json" disabled aria-label="Reveal the Peter Parker demo face behind Spider-Man's mask" aria-pressed="false" aria-description="Move over the face to reveal it. Click or tap to toggle. Press Escape to reset.">
               <span class="face-reveal__art">
                 <span class="face-reveal__frame">
-                  <img class="face-reveal__image" src="assets/images/spiderman-comic-chest.png" width="700" height="700" alt="Spider-Man comic illustration in a red and blue suit, cropped through the chest emblem" loading="lazy" draggable="false">
+                  <img class="face-reveal__image face-reveal__image--light" src="assets/images/spiderman-comic-chest.webp" width="700" height="700" alt="Spider-Man comic illustration in a red and blue suit, cropped through the chest emblem" loading="lazy" decoding="async" draggable="false">
+                  <img class="face-reveal__image face-reveal__image--dark" src="assets/images/venom-comic-chest.webp" width="700" height="700" alt="Venom black-suit symbiote comic illustration, cropped through the white chest spider emblem" loading="lazy" decoding="async" draggable="false">
                 </span>
               </span>
               <img data-face-source src="assets/images/spiderman-portrait-pair.jpg" width="820" height="976" alt="" hidden>

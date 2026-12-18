@@ -1,0 +1,734 @@
+/* Venom symbiote toggle, View Transition mask, and Sony Venom dark-mode overrides. */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+}
+
+.theme-toggle:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  transition: transform .3s ease;
+}
+
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle:hover .icon-moon { transform: rotate(-14deg); }
+.theme-toggle.is-busy { pointer-events: none; opacity: .72; }
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor .theme-toggle { cursor: none; }
+}
+
+/* Top-left logo & Behind-the-Mask portrait swap cleanly between Spider-Man (light) and Venom (dark) */
+.publisher-logo .logo-dark { display: none; }
+[data-theme="dark"] .publisher-logo .logo-light { display: none; }
+[data-theme="dark"] .publisher-logo .logo-dark { display: block; }
+
+.face-reveal__frame .face-reveal__image--dark { display: none; }
+[data-theme="dark"] .face-reveal__frame .face-reveal__image--light { display: none; }
+[data-theme="dark"] .face-reveal__frame .face-reveal__image--dark { display: block; }
+/* venom-comic-chest.webp has a clean transparent alpha channel & subtly broader Venom traps/shoulders,
+   so release the slim Spider-Man silhouette mask/clip-path in dark mode (head reveal stays exact!). */
+[data-theme="dark"] .face-reveal__art {
+  -webkit-mask-image: none;
+  mask-image: none;
+  clip-path: none !important;
+}
+
+/* Native live View Transition with 60-frame (6x10) bit-by-bit encroaching gooey symbiote mask */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-to-dark::view-transition-old(root) { z-index: 1; }
+.theme-to-dark::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask-image: url('../images/symbiote-mask.webp?v=venom-v2');
+  mask-image: url('../images/symbiote-mask.webp?v=venom-v2');
+  -webkit-mask-size: 600% 1000%;
+  mask-size: 600% 1000%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+  animation: symbioteReveal 1.78s steps(1, end) both;
+}
+
+.theme-to-light::view-transition-new(root) { z-index: 1; }
+.theme-to-light::view-transition-old(root) {
+  z-index: 2;
+  -webkit-mask-image: url('../images/symbiote-mask.webp?v=venom-v2');
+  mask-image: url('../images/symbiote-mask.webp?v=venom-v2');
+  -webkit-mask-size: 600% 1000%;
+  mask-size: 600% 1000%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+  animation: symbioteRetreat 1.62s steps(1, end) both;
+}
+
+@keyframes symbioteReveal {
+  0.00%   { -webkit-mask-position:   0%   0.000%; mask-position:   0%   0.000%; }
+  1.67%   { -webkit-mask-position:  20%   0.000%; mask-position:  20%   0.000%; }
+  3.33%   { -webkit-mask-position:  40%   0.000%; mask-position:  40%   0.000%; }
+  5.00%   { -webkit-mask-position:  60%   0.000%; mask-position:  60%   0.000%; }
+  6.67%   { -webkit-mask-position:  80%   0.000%; mask-position:  80%   0.000%; }
+  8.33%   { -webkit-mask-position: 100%   0.000%; mask-position: 100%   0.000%; }
+  10.00%  { -webkit-mask-position:   0%  11.111%; mask-position:   0%  11.111%; }
+  11.67%  { -webkit-mask-position:  20%  11.111%; mask-position:  20%  11.111%; }
+  13.33%  { -webkit-mask-position:  40%  11.111%; mask-position:  40%  11.111%; }
+  15.00%  { -webkit-mask-position:  60%  11.111%; mask-position:  60%  11.111%; }
+  16.67%  { -webkit-mask-position:  80%  11.111%; mask-position:  80%  11.111%; }
+  18.33%  { -webkit-mask-position: 100%  11.111%; mask-position: 100%  11.111%; }
+  20.00%  { -webkit-mask-position:   0%  22.222%; mask-position:   0%  22.222%; }
+  21.67%  { -webkit-mask-position:  20%  22.222%; mask-position:  20%  22.222%; }
+  23.33%  { -webkit-mask-position:  40%  22.222%; mask-position:  40%  22.222%; }
+  25.00%  { -webkit-mask-position:  60%  22.222%; mask-position:  60%  22.222%; }
+  26.67%  { -webkit-mask-position:  80%  22.222%; mask-position:  80%  22.222%; }
+  28.33%  { -webkit-mask-position: 100%  22.222%; mask-position: 100%  22.222%; }
+  30.00%  { -webkit-mask-position:   0%  33.333%; mask-position:   0%  33.333%; }
+  31.67%  { -webkit-mask-position:  20%  33.333%; mask-position:  20%  33.333%; }
+  33.33%  { -webkit-mask-position:  40%  33.333%; mask-position:  40%  33.333%; }
+  35.00%  { -webkit-mask-position:  60%  33.333%; mask-position:  60%  33.333%; }
+  36.67%  { -webkit-mask-position:  80%  33.333%; mask-position:  80%  33.333%; }
+  38.33%  { -webkit-mask-position: 100%  33.333%; mask-position: 100%  33.333%; }
+  40.00%  { -webkit-mask-position:   0%  44.444%; mask-position:   0%  44.444%; }
+  41.67%  { -webkit-mask-position:  20%  44.444%; mask-position:  20%  44.444%; }
+  43.33%  { -webkit-mask-position:  40%  44.444%; mask-position:  40%  44.444%; }
+  45.00%  { -webkit-mask-position:  60%  44.444%; mask-position:  60%  44.444%; }
+  46.67%  { -webkit-mask-position:  80%  44.444%; mask-position:  80%  44.444%; }
+  48.33%  { -webkit-mask-position: 100%  44.444%; mask-position: 100%  44.444%; }
+  50.00%  { -webkit-mask-position:   0%  55.556%; mask-position:   0%  55.556%; }
+  51.67%  { -webkit-mask-position:  20%  55.556%; mask-position:  20%  55.556%; }
+  53.33%  { -webkit-mask-position:  40%  55.556%; mask-position:  40%  55.556%; }
+  55.00%  { -webkit-mask-position:  60%  55.556%; mask-position:  60%  55.556%; }
+  56.67%  { -webkit-mask-position:  80%  55.556%; mask-position:  80%  55.556%; }
+  58.33%  { -webkit-mask-position: 100%  55.556%; mask-position: 100%  55.556%; }
+  60.00%  { -webkit-mask-position:   0%  66.667%; mask-position:   0%  66.667%; }
+  61.67%  { -webkit-mask-position:  20%  66.667%; mask-position:  20%  66.667%; }
+  63.33%  { -webkit-mask-position:  40%  66.667%; mask-position:  40%  66.667%; }
+  65.00%  { -webkit-mask-position:  60%  66.667%; mask-position:  60%  66.667%; }
+  66.67%  { -webkit-mask-position:  80%  66.667%; mask-position:  80%  66.667%; }
+  68.33%  { -webkit-mask-position: 100%  66.667%; mask-position: 100%  66.667%; }
+  70.00%  { -webkit-mask-position:   0%  77.778%; mask-position:   0%  77.778%; }
+  71.67%  { -webkit-mask-position:  20%  77.778%; mask-position:  20%  77.778%; }
+  73.33%  { -webkit-mask-position:  40%  77.778%; mask-position:  40%  77.778%; }
+  75.00%  { -webkit-mask-position:  60%  77.778%; mask-position:  60%  77.778%; }
+  76.67%  { -webkit-mask-position:  80%  77.778%; mask-position:  80%  77.778%; }
+  78.33%  { -webkit-mask-position: 100%  77.778%; mask-position: 100%  77.778%; }
+  80.00%  { -webkit-mask-position:   0%  88.889%; mask-position:   0%  88.889%; }
+  81.67%  { -webkit-mask-position:  20%  88.889%; mask-position:  20%  88.889%; }
+  83.33%  { -webkit-mask-position:  40%  88.889%; mask-position:  40%  88.889%; }
+  85.00%  { -webkit-mask-position:  60%  88.889%; mask-position:  60%  88.889%; }
+  86.67%  { -webkit-mask-position:  80%  88.889%; mask-position:  80%  88.889%; }
+  88.33%  { -webkit-mask-position: 100%  88.889%; mask-position: 100%  88.889%; }
+  90.00%  { -webkit-mask-position:   0% 100.000%; mask-position:   0% 100.000%; }
+  91.67%  { -webkit-mask-position:  20% 100.000%; mask-position:  20% 100.000%; }
+  93.33%  { -webkit-mask-position:  40% 100.000%; mask-position:  40% 100.000%; }
+  95.00%  { -webkit-mask-position:  60% 100.000%; mask-position:  60% 100.000%; }
+  96.67%  { -webkit-mask-position:  80% 100.000%; mask-position:  80% 100.000%; }
+  98.33%, 100% { -webkit-mask-position: 100% 100.000%; mask-position: 100% 100.000%; }
+}
+
+@keyframes symbioteRetreat {
+  0.00%   { -webkit-mask-position: 100% 100.000%; mask-position: 100% 100.000%; }
+  1.67%   { -webkit-mask-position:  80% 100.000%; mask-position:  80% 100.000%; }
+  3.33%   { -webkit-mask-position:  60% 100.000%; mask-position:  60% 100.000%; }
+  5.00%   { -webkit-mask-position:  40% 100.000%; mask-position:  40% 100.000%; }
+  6.67%   { -webkit-mask-position:  20% 100.000%; mask-position:  20% 100.000%; }
+  8.33%   { -webkit-mask-position:   0% 100.000%; mask-position:   0% 100.000%; }
+  10.00%  { -webkit-mask-position: 100%  88.889%; mask-position: 100%  88.889%; }
+  11.67%  { -webkit-mask-position:  80%  88.889%; mask-position:  80%  88.889%; }
+  13.33%  { -webkit-mask-position:  60%  88.889%; mask-position:  60%  88.889%; }
+  15.00%  { -webkit-mask-position:  40%  88.889%; mask-position:  40%  88.889%; }
+  16.67%  { -webkit-mask-position:  20%  88.889%; mask-position:  20%  88.889%; }
+  18.33%  { -webkit-mask-position:   0%  88.889%; mask-position:   0%  88.889%; }
+  20.00%  { -webkit-mask-position: 100%  77.778%; mask-position: 100%  77.778%; }
+  21.67%  { -webkit-mask-position:  80%  77.778%; mask-position:  80%  77.778%; }
+  23.33%  { -webkit-mask-position:  60%  77.778%; mask-position:  60%  77.778%; }
+  25.00%  { -webkit-mask-position:  40%  77.778%; mask-position:  40%  77.778%; }
+  26.67%  { -webkit-mask-position:  20%  77.778%; mask-position:  20%  77.778%; }
+  28.33%  { -webkit-mask-position:   0%  77.778%; mask-position:   0%  77.778%; }
+  30.00%  { -webkit-mask-position: 100%  66.667%; mask-position: 100%  66.667%; }
+  31.67%  { -webkit-mask-position:  80%  66.667%; mask-position:  80%  66.667%; }
+  33.33%  { -webkit-mask-position:  60%  66.667%; mask-position:  60%  66.667%; }
+  35.00%  { -webkit-mask-position:  40%  66.667%; mask-position:  40%  66.667%; }
+  36.67%  { -webkit-mask-position:  20%  66.667%; mask-position:  20%  66.667%; }
+  38.33%  { -webkit-mask-position:   0%  66.667%; mask-position:   0%  66.667%; }
+  40.00%  { -webkit-mask-position: 100%  55.556%; mask-position: 100%  55.556%; }
+  41.67%  { -webkit-mask-position:  80%  55.556%; mask-position:  80%  55.556%; }
+  43.33%  { -webkit-mask-position:  60%  55.556%; mask-position:  60%  55.556%; }
+  45.00%  { -webkit-mask-position:  40%  55.556%; mask-position:  40%  55.556%; }
+  46.67%  { -webkit-mask-position:  20%  55.556%; mask-position:  20%  55.556%; }
+  48.33%  { -webkit-mask-position:   0%  55.556%; mask-position:   0%  55.556%; }
+  50.00%  { -webkit-mask-position: 100%  44.444%; mask-position: 100%  44.444%; }
+  51.67%  { -webkit-mask-position:  80%  44.444%; mask-position:  80%  44.444%; }
+  53.33%  { -webkit-mask-position:  60%  44.444%; mask-position:  60%  44.444%; }
+  55.00%  { -webkit-mask-position:  40%  44.444%; mask-position:  40%  44.444%; }
+  56.67%  { -webkit-mask-position:  20%  44.444%; mask-position:  20%  44.444%; }
+  58.33%  { -webkit-mask-position:   0%  44.444%; mask-position:   0%  44.444%; }
+  60.00%  { -webkit-mask-position: 100%  33.333%; mask-position: 100%  33.333%; }
+  61.67%  { -webkit-mask-position:  80%  33.333%; mask-position:  80%  33.333%; }
+  63.33%  { -webkit-mask-position:  60%  33.333%; mask-position:  60%  33.333%; }
+  65.00%  { -webkit-mask-position:  40%  33.333%; mask-position:  40%  33.333%; }
+  66.67%  { -webkit-mask-position:  20%  33.333%; mask-position:  20%  33.333%; }
+  68.33%  { -webkit-mask-position:   0%  33.333%; mask-position:   0%  33.333%; }
+  70.00%  { -webkit-mask-position: 100%  22.222%; mask-position: 100%  22.222%; }
+  71.67%  { -webkit-mask-position:  80%  22.222%; mask-position:  80%  22.222%; }
+  73.33%  { -webkit-mask-position:  60%  22.222%; mask-position:  60%  22.222%; }
+  75.00%  { -webkit-mask-position:  40%  22.222%; mask-position:  40%  22.222%; }
+  76.67%  { -webkit-mask-position:  20%  22.222%; mask-position:  20%  22.222%; }
+  78.33%  { -webkit-mask-position:   0%  22.222%; mask-position:   0%  22.222%; }
+  80.00%  { -webkit-mask-position: 100%  11.111%; mask-position: 100%  11.111%; }
+  81.67%  { -webkit-mask-position:  80%  11.111%; mask-position:  80%  11.111%; }
+  83.33%  { -webkit-mask-position:  60%  11.111%; mask-position:  60%  11.111%; }
+  85.00%  { -webkit-mask-position:  40%  11.111%; mask-position:  40%  11.111%; }
+  86.67%  { -webkit-mask-position:  20%  11.111%; mask-position:  20%  11.111%; }
+  88.33%  { -webkit-mask-position:   0%  11.111%; mask-position:   0%  11.111%; }
+  90.00%  { -webkit-mask-position: 100%   0.000%; mask-position: 100%   0.000%; }
+  91.67%  { -webkit-mask-position:  80%   0.000%; mask-position:  80%   0.000%; }
+  93.33%  { -webkit-mask-position:  60%   0.000%; mask-position:  60%   0.000%; }
+  95.00%  { -webkit-mask-position:  40%   0.000%; mask-position:  40%   0.000%; }
+  96.67%  { -webkit-mask-position:  20%   0.000%; mask-position:  20%   0.000%; }
+  98.33%, 100% { -webkit-mask-position: 0% 0.000%; mask-position: 0% 0.000%; }
+}
+
+/* ==========================================================================
+   SONY VENOM (TOM HARDY) DARK MODE THEME ([data-theme="dark"])
+   Wet obsidian black, dark charcoal graphite, cool silver car-paint sheen,
+   milky-white eyes/veins, and visceral dark crimson accents.
+   ========================================================================== */
+[data-theme="dark"] {
+  --paper: #050608;
+  --ink: #F2F5FA;
+  --ink-soft: #9CA6B8;
+  --red: #E01E3A;
+  --blue: #B8C4D6;
+  --yellow: #D2DCEB;
+  --line: rgba(210, 218, 232, .2);
+  --venom-surface: #0F1117;
+  --venom-surface-grad: linear-gradient(155deg, #171B24 0%, #0B0D12 100%);
+  --venom-border: #D2DAE6;
+  --venom-shadow: #010203;
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+[data-theme="dark"] .halftone {
+  opacity: .50;
+  background-image: radial-gradient(rgba(202, 212, 228, .11) 1px, transparent 1.4px);
+}
+
+[data-theme="dark"] .halftone-red {
+  opacity: .20;
+  background-image: radial-gradient(#E01E3A 1.3px, transparent 2px);
+}
+
+/* Loader */
+[data-theme="dark"] #loader {
+  background: #06070A;
+  color: #F4F7FA;
+}
+[data-theme="dark"] #loader::before {
+  background: radial-gradient(rgba(196, 208, 226, .16) 1px, transparent 1.5px) 0 0/10px 10px;
+}
+[data-theme="dark"] .loader-top {
+  border-bottom-color: var(--venom-border);
+}
+[data-theme="dark"] .loader-top span:first-child {
+  background: var(--red);
+  color: #fff;
+}
+[data-theme="dark"] .loader-title {
+  color: #F4F7FA;
+  -webkit-text-stroke: 1.5px #020304;
+  text-shadow: 5px 5px 0 var(--red), 8px 8px 0 #010203;
+}
+[data-theme="dark"] .loader-bottom {
+  border-top-color: var(--venom-border);
+}
+[data-theme="dark"] .loader-bar {
+  background: rgba(210, 218, 232, .2);
+}
+[data-theme="dark"] .loader-bar i {
+  background: var(--red);
+}
+
+/* Cursor & HUD */
+[data-theme="dark"] .cursor-dot {
+  background: #F4F7FA;
+  border-color: #050608;
+  box-shadow: 0 0 10px rgba(244, 247, 250, .65);
+}
+[data-theme="dark"] .cursor-ring {
+  border-color: rgba(226, 234, 246, .84);
+  box-shadow: 0 0 14px rgba(196, 208, 226, .22);
+}
+[data-theme="dark"] .cursor-ring.hovering {
+  border-color: var(--red);
+  background: rgba(224, 30, 58, .15);
+  box-shadow: 0 0 22px rgba(224, 30, 58, .32);
+}
+[data-theme="dark"] .cursor-label {
+  background: #0B0D12;
+  color: #F4F7FA;
+  border: 1.5px solid var(--venom-border);
+  box-shadow: 3px 3px 0 var(--red);
+}
+[data-theme="dark"] .progress i {
+  background: linear-gradient(90deg, var(--red), #C8D2E2);
+  border-bottom-color: var(--venom-border);
+}
+[data-theme="dark"] .hud-br {
+  background: var(--venom-surface);
+  color: #F2F5FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--venom-shadow);
+}
+
+/* Navigation */
+[data-theme="dark"] .publisher-logo {
+  background: #08090C;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--red);
+}
+[data-theme="dark"] .publisher-name {
+  background: var(--venom-surface);
+  color: #F2F5FA;
+  border-color: var(--venom-border);
+  box-shadow: 2px 2px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .nav-links {
+  background: var(--venom-surface);
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .nav-resume {
+  background: #141821;
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 #8E9BB0;
+}
+[data-theme="dark"] .nav-resume:hover {
+  background: #F2F5FA;
+  color: #06070A;
+}
+[data-theme="dark"] .theme-toggle {
+  background: var(--venom-surface);
+  color: #F2F5FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .theme-toggle:hover {
+  background: #F2F5FA;
+  color: #06070A;
+  box-shadow: 4.5px 4.5px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle:hover .icon-sun { transform: rotate(35deg); }
+
+/* Hero */
+[data-theme="dark"] .hero-tag {
+  background: var(--venom-surface);
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--red);
+}
+[data-theme="dark"] .hero h1 .row > span {
+  color: #080A0E;
+  -webkit-text-stroke: 3px #F4F7FA;
+  text-shadow: 5px 5px 0 #7E8B9E, 8px 8px 0 #010203, 0 0 24px rgba(232, 238, 248, .18);
+}
+[data-theme="dark"] .hero h1 .row:nth-child(2) > span {
+  color: var(--red);
+  -webkit-text-stroke: 3px #050608;
+  text-shadow: 4px 4px 0 #F4F7FA, 8px 8px 0 #010203, 0 0 28px rgba(224, 30, 58, .32);
+}
+[data-theme="dark"] .hero-sub {
+  background: var(--venom-surface);
+  color: #F2F5FA;
+  border-color: var(--venom-border);
+  box-shadow: 5px 5px 0 var(--venom-shadow), 0 0 26px rgba(196, 208, 226, .10);
+}
+[data-theme="dark"] .hero-sub::after {
+  background: var(--venom-surface);
+  border-right-color: var(--venom-border);
+  border-bottom-color: var(--venom-border);
+}
+[data-theme="dark"] .text-link {
+  background: var(--venom-surface);
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+  box-shadow: 4px 4px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .text-link:hover {
+  background: #F2F5FA;
+  color: #06070A;
+}
+[data-theme="dark"] .hero-actions {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--venom-shadow), 0 0 26px rgba(224, 30, 58, .30);
+}
+[data-theme="dark"] .hero-actions:hover {
+  background: #F2F5FA;
+  color: #06070A;
+}
+[data-theme="dark"] .circle-arrow {
+  color: #F4F7FA;
+}
+[data-theme="dark"] .hero-actions:hover .circle-arrow {
+  color: #06070A;
+}
+[data-theme="dark"] .hero-meta > span {
+  background: var(--venom-surface);
+  color: #CFD8E6;
+  border-color: var(--venom-border);
+}
+[data-theme="dark"] .hero-meta .scene-note {
+  background: #161A22;
+  color: #F4F7FA;
+  border-color: #9CA8BC;
+}
+
+/* Section headings & Selected Work */
+[data-theme="dark"] .eyebrow {
+  background: var(--venom-surface);
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--red);
+}
+[data-theme="dark"] .section-heading h2 {
+  color: #F4F7FA;
+  -webkit-text-stroke: 7px #050608;
+  text-shadow: 6px 6px 0 #010203, 0 6px 24px rgba(0, 0, 0, .88);
+}
+[data-theme="dark"] .section-heading > p {
+  background: var(--venom-surface);
+  color: #E2E8F2;
+  border-color: var(--venom-border);
+  box-shadow: 4px 4px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .project-topline > span {
+  background: var(--venom-surface);
+  color: #CFD8E6;
+  border-color: var(--venom-border);
+}
+[data-theme="dark"] .project-topline > span:last-child {
+  background: var(--red);
+  color: #fff;
+}
+[data-theme="dark"] .project:nth-of-type(2) .project-topline > span:last-child {
+  background: #272E3B;
+  color: #F4F7FA;
+}
+[data-theme="dark"] .project:nth-of-type(3) .project-topline > span:last-child {
+  background: #E8EEF6;
+  color: #06070A;
+}
+[data-theme="dark"] .project-image {
+  border-color: var(--venom-border);
+  box-shadow: 9px 9px 0 var(--venom-shadow), 0 0 30px rgba(196, 208, 226, .12);
+  background: var(--venom-surface);
+}
+[data-theme="dark"] figcaption span {
+  background: var(--venom-surface);
+  color: #C4CEDE;
+  border-color: var(--venom-border);
+}
+[data-theme="dark"] .project-copy {
+  background: var(--venom-surface);
+  border-color: var(--venom-border);
+  box-shadow: 6px 6px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .project-copy::after {
+  background: var(--venom-surface);
+  border-left-color: var(--venom-border);
+  border-bottom-color: var(--venom-border);
+}
+[data-theme="dark"] .project-kicker {
+  color: #BCC7D9;
+}
+[data-theme="dark"] .placeholder-status {
+  border-top-color: rgba(210, 218, 232, .26);
+  color: #ADB8C9;
+}
+[data-theme="dark"] .work-end > span {
+  background: var(--venom-surface);
+  color: #CFD8E6;
+  border-color: var(--venom-border);
+}
+
+/* Side Quests */
+[data-theme="dark"] .quest-sheet {
+  background: var(--venom-surface-grad);
+  border-color: var(--venom-border);
+  box-shadow: 6px 6px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .quest-entry--alterscore .quest-card-link:hover .quest-sheet,
+[data-theme="dark"] .quest-entry--alterscore .quest-card-link:focus-visible .quest-sheet {
+  box-shadow: 9px 12px 0 #9CA8BC;
+}
+[data-theme="dark"] .quest-art {
+  background: #1B202B;
+  color: #F4F7FA;
+  border-bottom-color: var(--venom-border);
+}
+[data-theme="dark"] .quest-sheet--failure .quest-art {
+  background: #8E1226;
+}
+[data-theme="dark"] .quest-sheet--learning .quest-art {
+  background: #272E3B;
+  color: #F4F7FA;
+}
+[data-theme="dark"] .quest-media-label {
+  background: #090B0F;
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+}
+[data-theme="dark"] .quest-kind,
+[data-theme="dark"] .quest-card-cta {
+  color: #C2CDDF;
+}
+[data-theme="dark"] .quest-footnote {
+  background: var(--venom-surface);
+  color: #C4CEDE;
+  border-color: var(--venom-border);
+}
+
+/* About / Behind the Mask */
+[data-theme="dark"] .about-mark {
+  color: #080A0E;
+  -webkit-text-stroke: 2px #F4F7FA;
+  text-shadow: 5px 5px 0 var(--red), 8px 8px 0 #010203;
+}
+[data-theme="dark"] .about-mark span {
+  color: var(--red);
+  -webkit-text-stroke: 1px #F4F7FA;
+}
+[data-theme="dark"] .about-portrait {
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, .86)) drop-shadow(0 0 22px rgba(206, 218, 236, .16));
+}
+[data-theme="dark"] .about-copy {
+  background: var(--venom-surface-grad);
+  border-color: var(--venom-border);
+  box-shadow: 8px 8px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .about .text-link {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .about .text-link:hover {
+  background: #F2F5FA;
+  color: #06070A;
+}
+
+/* Spider cameo tag in dark mode */
+[data-theme="dark"] .spider-thwip {
+  background: #0B0D12;
+  color: #F4F7FA;
+  border-color: var(--venom-border);
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+/* Contact section */
+[data-theme="dark"] .contact.deployed-contact .eyebrow {
+  background: transparent;
+  box-shadow: none;
+  color: #BCC7D9;
+}
+[data-theme="dark"] .contact.deployed-contact .h2 {
+  color: #F4F7FA;
+  text-shadow: 3px 3px 0 #010203, 0 6px 24px rgba(0, 0, 0, .88);
+}
+[data-theme="dark"] .contact.deployed-contact .h2 .accent {
+  color: var(--red);
+  text-shadow: 3px 3px 0 #010203;
+}
+[data-theme="dark"] .contact.deployed-contact .contact-copy {
+  border-color: var(--venom-border);
+  background: rgba(13, 15, 20, .92);
+  box-shadow: 6px 6px 0 var(--venom-shadow), 0 0 26px rgba(196, 208, 226, .10);
+  color: #F2F5FA;
+}
+[data-theme="dark"] .contact.deployed-contact .btn {
+  border-color: var(--venom-border);
+}
+[data-theme="dark"] .contact.deployed-contact .btn-primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 5px 5px 0 var(--venom-shadow), 0 0 24px rgba(224, 30, 58, .30);
+}
+[data-theme="dark"] .contact.deployed-contact .btn-ghost {
+  background: var(--venom-surface);
+  color: #F4F7FA;
+  box-shadow: 5px 5px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .contact.deployed-contact .btn:hover {
+  box-shadow: 9px 9px 0 var(--venom-shadow);
+}
+[data-theme="dark"] .contact.deployed-contact .btn-ghost:hover {
+  background: #F2F5FA;
+  color: #06070A;
+}
+[data-theme="dark"] .contact.deployed-contact .btn .dot {
+  border-color: #010203;
+}
+[data-theme="dark"] .contact.deployed-contact .social {
+  background: var(--venom-surface-grad);
+  border-color: var(--venom-border);
+  box-shadow: 5px 5px 0 var(--venom-shadow);
+  color: #F4F7FA;
+}
+[data-theme="dark"] .contact.deployed-contact .social::before {
+  border-right-color: var(--venom-border);
+}
+[data-theme="dark"] .contact.deployed-contact .social:hover {
+  background: #1A1F29;
+  box-shadow: 8px 10px 0 var(--social-accent);
+}
+[data-theme="dark"] .contact.deployed-contact .social.lc {
+  --social-accent: #FFA116;
+}
+[data-theme="dark"] .contact.deployed-contact .social.gh {
+  --social-accent: #F4F7FA;
+}
+[data-theme="dark"] .contact.deployed-contact .social svg {
+  color: #F4F7FA;
+}
+[data-theme="dark"] .contact.deployed-contact .social.li svg {
+  color: #4DA3FF;
+  filter: drop-shadow(1.5px 1.5px 0 rgba(0, 0, 0, .45));
+}
+[data-theme="dark"] .contact.deployed-contact .social .lc-dark {
+  stroke: #F2F5FA;
+}
+
+/* Footer */
+[data-theme="dark"] footer {
+  background: #08090C;
+  color: #9CA6B8;
+  border-top: 2px solid var(--venom-border);
+}
+[data-theme="dark"] footer a:hover {
+  color: #F4F7FA;
+}
+
+/* Burst shadow for comic words & dark-mode 3D glossy Sony Venom goo splatter */
+.burst b {
+  text-shadow: 2px 2px 0 #040507;
+}
+
+.venom-goo-splash {
+  position: fixed;
+  z-index: 9500;
+  pointer-events: none;
+  width: 240px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.venom-goo-splash .vg-splat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../images/venom-splat.webp?v=venom-v6');
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(214, 224, 240, .24)) drop-shadow(0 0 14px rgba(224, 30, 58, .32));
+}
+
+.venom-goo-splash .vg-word {
+  position: relative;
+  z-index: 2;
+  font-family: 'Bangers', Impact, sans-serif;
+  font-size: 29px;
+  letter-spacing: .09em;
+  line-height: 1;
+  color: #F4F7FA;
+  -webkit-text-stroke: 1.2px #030406;
+  text-shadow: 2.5px 2.5px 0 #C81632, 4px 5px 10px rgba(0, 0, 0, .92);
+  user-select: none;
+}
+
+.venom-goo-splash .vg-word.is-crimson {
+  color: #E8213F;
+  -webkit-text-stroke: 1.2px #030406;
+  text-shadow: 2px 2px 0 #DCE4F0, 4px 5px 10px rgba(0, 0, 0, .92);
+}
+
+/* Responsive nav handling */
+@media (max-width: 760px) {
+  .nav-actions { gap: 8px; }
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  [data-theme="dark"] .hero h1 .row > span {
+    -webkit-text-stroke: 2px #F4F7FA;
+    text-shadow: 3px 3px 0 #7E8B9E, 5px 5px 0 #010203;
+  }
+  [data-theme="dark"] .hero h1 .row:nth-child(2) > span {
+    -webkit-text-stroke: 2px #050608;
+    text-shadow: 3px 3px 0 #F4F7FA, 6px 6px 0 #010203;
+  }
+  [data-theme="dark"] .section-heading h2 {
+    -webkit-text-stroke: 5px #050608;
+  }
+  [data-theme="dark"] .project-image {
+    box-shadow: 5px 5px 0 var(--venom-shadow);
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-actions { gap: 6px; }
+  .theme-toggle { width: 32px; height: 32px; }
+  .theme-toggle svg { width: 15px; height: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor .theme-toggle { cursor: pointer; }
+}
