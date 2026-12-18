@@ -90,8 +90,8 @@
   text-shadow: 3px 3px 0 var(--ink);
 }
 .contact.deployed-contact .contact-copy {
-  width: min(720px, 100%);
-  max-width: 720px;
+  width: min(620px, 100%);
+  max-width: 620px;
   margin: 26px auto 0;
   padding: 18px 22px;
   border: 3px solid rgba(21, 21, 28, .9);
@@ -99,13 +99,13 @@
   background: rgba(251, 250, 245, .9);
   box-shadow: 6px 6px 0 rgba(21, 21, 28, .18);
   color: var(--ink);
-  font: 400 clamp(21px, 2.15vw, 28px)/1.45 'Patrick Hand', cursive;
+  font: 400 clamp(18px, 1.65vw, 23px)/1.45 'Patrick Hand', cursive;
   letter-spacing: .01em;
   text-align: center;
 }
 .contact.deployed-contact .contact-copy::after { content: none; }
 .contact.deployed-contact .mega-cta {
-  margin-top: 46px;
+  margin-top: 36px;
   display: flex;
   justify-content: center;
   gap: 20px;
@@ -117,17 +117,17 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 58px;
-  padding: 14px 32px;
+  min-height: 52px;
+  padding: 12px 26px;
   overflow: hidden;
   border: 3px solid var(--ink);
   border-radius: 14px;
-  font: 400 20px/1.2 var(--display);
+  font: 400 18px/1.2 var(--display);
   letter-spacing: .08em;
   transition: transform .25s, box-shadow .25s, background .25s;
 }
 .contact.deployed-contact .btn-primary {
-  min-width: 206px;
+  min-width: 184px;
   background: var(--red);
   color: #fff;
   box-shadow: 5px 5px 0 var(--ink);
@@ -153,18 +153,18 @@
   background: #fff;
 }
 .contact.deployed-contact .social-row {
-  width: min(550px, 100%);
-  margin-top: 38px;
+  width: min(500px, 100%);
+  margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(190px, 240px));
+  grid-template-columns: repeat(2, minmax(175px, 218px));
   justify-content: center;
-  gap: 22px 26px;
+  gap: 18px 22px;
 }
 .contact.deployed-contact .social {
   --social-accent: var(--yellow);
   position: relative;
-  min-height: 76px;
-  padding: 15px 22px;
+  min-height: 66px;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,7 +175,7 @@
   background: var(--paper);
   box-shadow: 5px 5px 0 var(--ink);
   color: var(--ink);
-  font: 400 18px/1.2 var(--display);
+  font: 400 17px/1.2 var(--display);
   letter-spacing: .08em;
   transition: transform .25s, box-shadow .25s, background .25s;
 }

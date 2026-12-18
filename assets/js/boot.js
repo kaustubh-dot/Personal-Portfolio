@@ -12,5 +12,4 @@
   };
   if (!reduced) root.classList.add('is-loading');
   window.setTimeout(window.finishPortfolioIntro, 1800);
-  document.getElementById('year').textContent = new Date().getFullYear();
 })();

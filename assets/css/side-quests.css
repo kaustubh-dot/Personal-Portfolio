@@ -32,7 +32,7 @@
 .quest-card-link:focus-visible .quest-card-cta span { transform: translate(3px, -3px); }
 .quest-footnote { display: table; max-width: 100%; margin-top: 38px; padding: 9px 12px; background: var(--paper); border: 1px solid var(--ink); font-size: 12px; }
 @media (min-width: 1700px) {
-  .quest-grid { max-width: 1550px; margin-inline: auto; }
+  .quest-grid { max-width: 1360px; margin-inline: auto; }
 }
 @media (max-width: 760px) {
   .side-quests { padding-block: 45px 65px; }

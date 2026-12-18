@@ -253,23 +253,12 @@ let webProgress = 0;
 let webTarget = 0;
 
 const progressFill = document.getElementById('progFill');
-const scrollLabel = document.getElementById('hudScroll');
 addEventListener('scroll', () => {
   const h = document.documentElement;
   const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
   webTarget = p;
   progressFill.style.width = p * 100 + '%';
-  scrollLabel.textContent = String(Math.round(p * 100)).padStart(3, '0') + '%';
 }, { passive: true });
-
-const footer = document.querySelector('footer');
-const bottomHud = document.querySelector('.hud-br');
-if (footer && bottomHud) {
-  const footerObserver = new IntersectionObserver(([entry]) => {
-    bottomHud.classList.toggle('is-hidden', entry.isIntersecting);
-  }, { threshold: 0 });
-  footerObserver.observe(footer);
-}
 
 const camBase = { x: 0, y: 5, z: 14 };
 const mouse = { x: 0, y: 0 };
@@ -324,6 +313,20 @@ const TAP_TIME_LIMIT = 650;
 let touchPress = null;
 
 const WEB_SHOT_CONTENT = 'a,button,input,textarea,select,option,label,summary,[role="button"],[contenteditable="true"],p,h1,h2,h3,h4,h5,h6,span,strong,em,small,li,dt,dd,figcaption,img,svg,video,nav,footer';
+const SCROLLBAR_EDGE_PX = 18;
+function isNearScrollbar(event) {
+  const { clientWidth, clientHeight, scrollHeight, scrollWidth } = document.documentElement;
+  if (event.clientX < 0 || event.clientY < 0 || event.clientX >= clientWidth || event.clientY >= clientHeight) {
+    return true;
+  }
+  if (scrollHeight > clientHeight && event.clientX >= clientWidth - SCROLLBAR_EDGE_PX) {
+    return true;
+  }
+  if (scrollWidth > clientWidth && event.clientY >= clientHeight - SCROLLBAR_EDGE_PX) {
+    return true;
+  }
+  return false;
+}
 function isWebShotBlocked(target) {
   return !(target instanceof Element) || Boolean(target.closest(WEB_SHOT_CONTENT));
 }
@@ -349,7 +352,7 @@ function fireWebShot(x, y) {
 }
 
 addEventListener('pointerdown', (e) => {
-  if (isWebShotBlocked(e.target)) {
+  if (isNearScrollbar(e) || isWebShotBlocked(e.target)) {
     touchPress = null;
     return;
   }
@@ -556,7 +559,6 @@ function launch() {
   if (reduceMotion) return;
   gsap.timeline({ defaults: { ease: 'power4.out' } })
     .to('.hero h1 .row > span', { y: 0, rotateX: 0, opacity: 1, duration: 1.25, stagger: .12 }, .12)
-    .to('.hero-tag', { opacity: 1, duration: .8 }, .25)
     .to('.hero-sub', { opacity: 1, duration: .8 }, .55)
     .to('.hero-actions', { opacity: 1, duration: .8 }, .7)
     .to('.hero-meta', { opacity: 1, duration: .8 }, .85);

@@ -63,7 +63,13 @@
 .about { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); }
 .about-label, .about-copy { min-width: 0; }
 .about-portrait { width: min(100%, 560px); margin-top: 32px; }
+.about-copy { min-height: 560px; align-self: end; display: flex; flex-direction: column; justify-content: space-between; }
+.about-copy .text-link { align-self: flex-start; }
 @media (max-width: 920px) {
   .about { grid-template-columns: minmax(0, 1fr); }
   .about-portrait { width: min(100%, 560px); margin-inline: auto; }
+  .about-copy { width: min(100%, 560px); margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .about-copy { min-height: 0; }
 }

@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;450;500;550;600;650;700;800&family=Bangers&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/side-quests.css">
-  <link rel="stylesheet" href="assets/css/home-interactions.css">
-  <link rel="stylesheet" href="assets/css/face-reveal.css?v=solid-scanlines">
-  <script src="assets/js/boot.js?v=loader-simple" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=layout-pass">
+  <link rel="stylesheet" href="assets/css/side-quests.css?v=layout-pass">
+  <link rel="stylesheet" href="assets/css/home-interactions.css?v=layout-pass">
+  <link rel="stylesheet" href="assets/css/face-reveal.css?v=about-balance-1">
+  <script src="assets/js/boot.js?v=layout-pass" defer></script>
   <script src="assets/js/spider-logo.js" defer></script>
   <script src="assets/js/face-reveal.js?v=solid-scanlines" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/main.js?v=loader-simple" defer></script>
+  <script src="assets/js/main.js?v=scrollbar-fix" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -37,9 +37,8 @@
   <div class="halftone" aria-hidden="true"></div>
   <div class="halftone-red" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
-  <div class="hud hud-br" aria-hidden="true">SCROLL <b id="hudScroll">000%</b></div>
   <nav aria-label="Main navigation">
-    <button class="nav-logo spider-logo hoverable" type="button" aria-label="Play Spider-Man animation" title="A friendly neighborhood surprise" data-label="THWIP!"><span class="publisher-logo"><img src="assets/images/favicon.svg" width="54" height="54" alt=""></span><span class="publisher-name">KAUSTUBH<br>UPADHYA</span></button>
+    <button class="nav-logo spider-logo hoverable" type="button" aria-label="Play Spider-Man animation" title="A friendly neighborhood surprise" data-label="THWIP!"><span class="publisher-logo"><img src="assets/images/favicon.svg" width="54" height="54" alt=""></span></button>
     <div class="nav-links">
       <a class="hoverable" href="#work">Work</a>
       <a class="hoverable" href="#about">About</a>
@@ -50,7 +49,6 @@
   <main id="top">
     <div class="skew-wrap">
       <section class="hero" aria-labelledby="intro-title">
-        <div class="hero-tag"><span class="red-cross" aria-hidden="true">+</span> AI &amp; Data Science <span class="tag-location">/ Hyderabad, India</span></div>
         <div class="h1-3d" id="h13d">
           <h1 id="intro-title" aria-label="Kaustubh Upadhya"><span class="row"><span>Kaustubh</span></span><span class="row"><span>Upadhya</span></span></h1>
         </div>
@@ -231,6 +229,6 @@
   </section>
     </div>
   </main>
-  <footer><span>© <span id="year">2026</span> Kaustubh Upadhya</span><span>Hyderabad, India</span><a class="hoverable" href="#top">Back to top ↑</a></footer>
+  <footer><a class="hoverable" href="#top">Back to top ↑</a></footer>
 </body>
 </html>
